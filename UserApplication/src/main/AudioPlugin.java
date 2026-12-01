@@ -1,17 +1,19 @@
 package main;
 
-public class AudioPlugin {
+import java.io.Serializable;
+
+public class AudioPlugin implements Serializable {
 	private String visiblename;
 	private String filename;
-	public boolean vst; //if a plugin is ONLY a VST that means it is definitively a VSTi exclusively and not also an Audio Effect like most VSTi's are
-	public boolean au;
-	public boolean aax;
-	private String tag; // Come up with tag list options
+	public boolean vst; 
+	public boolean au; 
+	public boolean aax; 
+	private String tag; // Come up with tag list options to pull from ***
 	private String comments; 
 	
-	public AudioPlugin(String filename) {
+	public AudioPlugin(String filename, String visname) {
 		this.filename = filename;
-		this.visiblename = filename;
+		this.visiblename = visname;
 		this.vst = false;
 		this.au = false;
 		this.aax = false;
