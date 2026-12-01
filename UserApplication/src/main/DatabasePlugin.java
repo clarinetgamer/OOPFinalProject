@@ -1,12 +1,12 @@
 package main;
 
 public class DatabasePlugin {
-	private String visiblename;
+	private String visiblename; 
 	private String filename;
 	private String tag;
 	
 	public DatabasePlugin(String visiblename, String filename, String tag) {
-		this.visiblename = visiblename;
+		this.visiblename = visiblename; 
 		this.filename = filename;
 		this.tag = tag;
 	}

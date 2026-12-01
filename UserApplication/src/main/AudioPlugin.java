@@ -3,11 +3,11 @@ package main;
 public class AudioPlugin {
 	private String visiblename;
 	private String filename;
-	public boolean vst;
+	public boolean vst; //if a plugin is ONLY a VST that means it is definitively a VSTi exclusively and not also an Audio Effect like most VSTi's are
 	public boolean au;
 	public boolean aax;
-	private String tag; // Come up with tag list
-	private String comments; // Come up with tag list
+	private String tag; // Come up with tag list options
+	private String comments; 
 	
 	public AudioPlugin(String filename) {
 		this.filename = filename;
@@ -39,5 +39,13 @@ public class AudioPlugin {
 	public void setComments(String comments) {
 		this.comments = comments;
 	}
+	
+	@Override
+	public String toString() {
+		return "AudioPlugin [visiblename=" + visiblename + ", filename=" + filename + ", vst=" + vst + ", au=" + au
+				+ ", aax=" + aax + ", tag=" + tag + ", comments=" + comments + "]";
+	}
+	
+	
 	
 }
