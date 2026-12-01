@@ -21,11 +21,16 @@ public class Main {
 						if (files[i].getName().contains(".")) {
 							int indexOfDot = files[i].getName().indexOf('.');
 							String filename = files[i].getName().substring(0, indexOfDot);
+							int indexOfHook;
+							if(filename.contains("AAXHook")) {
+								indexOfHook = filename.indexOf("AAXHook");
+								filename = files[i].getName().substring(0, indexOfHook);
+							} else if (filename.contains("AUHook")) {
+								indexOfHook = filename.indexOf("AUHook");
+								filename = files[i].getName().substring(0, indexOfHook);
 
-							// something additional to look for here when implementing further is that on my computer
-							// some plugins are named PLUGINNAME_AUHook.component and also exist as PLUGINNAME_AAXHook.aax
-							// so we need to deal with that issue as well meaning removing the words AUHook and AAXHook
-							
+								
+							}
 							
 							//I also need to add getting the visible name from the .info file still and it's in a different spot in the file for each type
 
