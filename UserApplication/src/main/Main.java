@@ -19,47 +19,9 @@ public class Main {
 				for (int i = 0; i < files.length; i++) {
 					if (!files[i].getName().contains(".DS_Store")) { // gets rid of .ds store file
 						if (files[i].getName().contains(".")) {
-							int indexOfDot = files[i].getName().indexOf('.');
-							String filename = files[i].getName().substring(0, indexOfDot);
-							int indexOfHook;
-							if(filename.contains("AAXHook")) {
-								indexOfHook = filename.indexOf("AAXHook");
-								filename = files[i].getName().substring(0, indexOfHook);
-							} else if (filename.contains("AUHook")) {
-								indexOfHook = filename.indexOf("AUHook");
-								filename = files[i].getName().substring(0, indexOfHook);
-
-								
-							}
-							
-							//I also need to add getting the visible name from the .info file still and it's in a different spot in the file for each type
-
-							if (plugins.containsKey(filename)) { // if plugin has been added from another folder just check one of the bools
-								if (folderType == 0) {
-									plugins.get(filename).vst = true;
-								} else if (folderType == 1) {
-									plugins.get(filename).au = true;
-								} else if (folderType == 2) {
-									plugins.get(filename).aax = true;
-								}
-							} else { // if it hasn't been added add it
-								AudioPlugin temp = new AudioPlugin(filename);
-								
-								//need to add info from database
-								
-								if (folderType == 0) {
-									temp.vst = true;
-								} else if (folderType == 1) {
-									temp.au = true;
-								} else if (folderType == 2) {
-									temp.aax = true;
-								}
-								plugins.put(filename, temp);
-							}
-
-						} else { 
-							// if there is an additional nested system of folders this will grab everything
-							// for example plugin alliance has a folder inside vst for me filled with more vsts
+							String filename = formatFilename(files[i].getName());
+							checkOrAddPlugin(filename, files[i].getName(), folderType);
+						} else { //recursion for nested folder edge case
 							extractPluginsFromFolder(folder + "/" + files[i].getName(), folderType);
 						}
 					}
@@ -67,13 +29,56 @@ public class Main {
 			}
 		}
 	}
-
+	
+	public static String formatFilename(String fullFilename) {
+		int indexOfDot = fullFilename.indexOf('.');
+		String filename = fullFilename.substring(0, indexOfDot);
+		int indexOfHook;
+		if(filename.contains("AAXHook")) {
+			indexOfHook = filename.indexOf("AAXHook");
+			filename = filename.substring(0, indexOfHook);
+		} else if (filename.contains("AUHook")) {
+			indexOfHook = filename.indexOf("AUHook");
+			filename = filename.substring(0, indexOfHook);
+		}
+		return filename;
+	}
+	
+	public static void checkOrAddPlugin(String filename, String filePath, int folderType) {
+		if (plugins.containsKey(filename)) { // if plugin has been added from another folder just check one of the bools
+			if (folderType == 0) {
+				plugins.get(filename).vst = true;
+			} else if (folderType == 1) {
+				plugins.get(filename).au = true;
+			} else if (folderType == 2) {
+				plugins.get(filename).aax = true;
+			}
+		} else { // if it hasn't been added add it
+			AudioPlugin temp = new AudioPlugin(filename);
+			temp.setVisiblename(getVisibleName(filePath,folderType));
+			//need to add info from database here
+			if (folderType == 0) {
+				temp.vst = true;
+			} else if (folderType == 1) {
+				temp.au = true;
+			} else if (folderType == 2) {
+				temp.aax = true;
+			}
+			plugins.put(filename, temp);
+		}
+	}
+	
 	public static void checkDirectories() {
 		extractPluginsFromFolder("/Library/Audio/Plug-Ins/VST", 0);
 		extractPluginsFromFolder("/Library/Audio/Plug-Ins/VST3", 0);
 		extractPluginsFromFolder("/Library/Audio/Plug-Ins/Components", 1);
 		extractPluginsFromFolder("/Library/Application Support/Avid/Audio/Plug-Ins", 2);
 		extractPluginsFromFolder("/Library/Application Support/Avid/Audio/Plug-Ins (Unused)", 2);
+	}
+	
+	public static String getVisibleName(String filePath, int fileType) {
+		String temp = "";
+		return temp;
 	}
 	
 	public static void readFromDatabaseJSON() {
