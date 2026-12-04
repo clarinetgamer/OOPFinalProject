@@ -13,7 +13,7 @@ public class Main {
 			System.out.println(p.toString());
 		}
 		
-		SwingUtilities.invokeLater(() -> new tagGUI());
+		SwingUtilities.invokeLater(() -> new mainGUI());
 		
 		/*
 		//main loop

@@ -2,8 +2,7 @@ package main;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
-import javax.swing.event.DocumentListener;
-import javax.swing.event.DocumentEvent;
+
 
 
 public class tagGUI extends JFrame {
