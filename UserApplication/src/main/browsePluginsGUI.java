@@ -14,6 +14,7 @@ public class browsePluginsGUI extends JFrame {
     private JComboBox tagBox;
     private JPanel panel;
     private JButton btnEdit;
+    public static int counter=0;
     
 
     public browsePluginsGUI() {
@@ -30,7 +31,8 @@ public class browsePluginsGUI extends JFrame {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                setText("NAME: " +((AudioPlugin) value).getVisiblename() + ", TAG: " +((AudioPlugin) value).getTag());
+                setText(counter+"NAME: " +((AudioPlugin) value).getVisiblename() + ", TAG: " +((AudioPlugin) value).getTag());
+                counter++;
                 return c;
             }
         });
@@ -58,7 +60,7 @@ public class browsePluginsGUI extends JFrame {
         panel.add(btnEdit);
         btnEdit.addActionListener(e -> editPlugin());
         //create the tags
-        PluginManager.getAllPlugins().stream().map(p -> p.getTag()).distinct().sorted().forEach(tag -> tagBox.addItem(tag));
+        PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
         
         tagBox.addActionListener(e -> displayPlugins());
 
@@ -90,29 +92,36 @@ public class browsePluginsGUI extends JFrame {
             return;
         }
         new editPluginGUI(this, current).setVisible(true);
-        displayPlugins();
+        refreshTags();
+        
+        //displayPlugins();
     }
 
-	private void displayPlugins() {
+
+    private void refreshTags() {
+        String previous = (String) tagBox.getSelectedItem();
+
+        tagBox.removeAllItems();
+        tagBox.addItem("all");
+        for (String tag : PluginManager.getDistinctTags()) {
+            tagBox.addItem(tag);
+    }
+    }
+    
+    private void displayPlugins() {
         String query = txtSearch.getText().trim().toLowerCase();
         String selectedTag = (String) tagBox.getSelectedItem();
 
         //to prevent reloading everything on every typed letter
         listModel.clear();
+        ArrayList<AudioPlugin> result = PluginManager.search(query, selectedTag);
         
-        for (AudioPlugin p : PluginManager.getAllPlugins()) {
-            if (matches(p, selectedTag, query)) {
-                listModel.addElement(p);
-            }
+        for (AudioPlugin p : result) {
+        	listModel.addElement(p);
         }
     }
+
     
-    // right now applying both tag and search filter in one, but possibly better to divide up depending on implementation
-    private boolean matches(AudioPlugin p, String selectedTag, String query) {
-        boolean tagMatches = selectedTag == null || "all".equals(selectedTag) || selectedTag.equals(p.getTag());
-        boolean searchMatches = query.isEmpty() || p.getVisiblename().toLowerCase().contains(query);
-        return tagMatches && searchMatches;
-    }
 }
 
 

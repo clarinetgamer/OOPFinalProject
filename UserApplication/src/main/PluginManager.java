@@ -52,6 +52,72 @@ public class PluginManager {
 		return temp;
 	}
 	
+	
+	
+	//this section is very repetitive so some better search method seems better. 
+	public static ArrayList<AudioPlugin> searchAbletonLogic(String name, String tag) {
+		ArrayList<AudioPlugin> result = new ArrayList<>();
+	    for (AudioPlugin p : plugins.values()) {
+	        if (!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	            continue;
+	        }
+	        if (!"all".equals(tag) && !tag.equals(p.getTag())) {
+	            continue;
+	        }
+	        if (!p.au && !p.vst) {
+	            continue;
+	        }
+	        result.add(p);
+	    }
+	    return result;
+	}
+	public static ArrayList<AudioPlugin> searchProTools(String name, String tag) {
+		ArrayList<AudioPlugin> result = new ArrayList<>();
+	    for (AudioPlugin p : plugins.values()) {
+	        if (!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	            continue;
+	        }
+	        if (!"all".equals(tag) && !tag.equals(p.getTag())) {
+	            continue;
+	        }
+	        if (!p.aax) {
+	            continue;
+	        }
+	        result.add(p);
+	    }
+	    return result;
+	}
+	public static ArrayList<AudioPlugin> search(String name, String tag) {
+		ArrayList<AudioPlugin> result = new ArrayList<>();
+		for (AudioPlugin p : plugins.values()) {
+	        if (!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	            continue;
+	        }
+	        if (!"all".equals(tag) && !tag.equals(p.getTag())) {
+	            continue;
+	        }
+
+	        result.add(p);
+	    }
+	    return result;
+	}
+	
+
+	
+	public static ArrayList<String> getDistinctTags() {
+		ArrayList<String> tags = new ArrayList<>();
+	    for (AudioPlugin p : plugins.values()) {
+	        String tag = p.getTag();
+	        if (tag != null && !tags.contains(tag)) {
+	            tags.add(tag);
+	        }
+	    }
+	    return tags;
+	}
+
+	    
+
+	
 	public static void editPlugin(String visibleName, String tag, AudioPlugin plugin) {
 		plugin.setVisiblename(visibleName);
 		plugin.setTag(tag);
