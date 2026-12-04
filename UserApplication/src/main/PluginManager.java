@@ -42,14 +42,16 @@ public class PluginManager {
 		}
 		return temp;
 	}
-	public static ArrayList<AudioPlugin> getPluginsByTag(String tag, ArrayList<AudioPlugin> input){
-		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
-		for(AudioPlugin p: input) {
-			if(p.getTag().equals(tag)) {
-				temp.add(p);
-			}
-		}
-		return temp;
+
+	
+	public static ArrayList<AudioPlugin> getPluginsByTag(String tag) {
+		ArrayList<AudioPlugin> temp = new ArrayList<>();
+	    for (AudioPlugin p : plugins.values()) {
+	        if (p.getTag().equals(tag)) {
+	            temp.add(p);
+	        }
+	    }
+	    return temp;
 	}
 	
 	
