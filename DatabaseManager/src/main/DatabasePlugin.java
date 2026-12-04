@@ -36,7 +36,7 @@ public class DatabasePlugin implements Serializable {
 	}
 	@Override
 	public String toString() {
-		return String.format("%-40s %-40s %-20s", visibleName, fileName, tag);
+		return String.format("%-40s %-40s %-15s", visibleName, fileName, tag);
 	}
 	
 	

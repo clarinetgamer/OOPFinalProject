@@ -6,6 +6,7 @@ import java.awt.Font;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
@@ -165,12 +166,16 @@ public class MainGUI extends JFrame {
 		exitBtn.setBounds(800, 225, 150, 30);
 		pane.add(exitBtn);
 
+
 		guiList = new JList<DatabasePlugin>();
 		plugins = new DefaultListModel<DatabasePlugin>();
 		guiList.setModel(plugins);
 		guiList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-		guiList.setBounds(50, 75, 720, 350);
-		pane.add(guiList);
+		JScrollPane scrollPane = new JScrollPane(guiList);
+		scrollPane.setBounds(50, 75, 720, 350);
+
+		pane.add(scrollPane);
+
 		loadPlugins();
 
 	}
