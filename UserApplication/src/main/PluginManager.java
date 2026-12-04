@@ -51,4 +51,10 @@ public class PluginManager {
 		}
 		return temp;
 	}
+	
+	public static void editPlugin(String visibleName, String tag, AudioPlugin plugin) {
+		plugin.setVisiblename(visibleName);
+		plugin.setTag(tag);
+		
+	}
 }

@@ -6,9 +6,9 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.DocumentEvent;
 
 
-public class BrowseGUI extends JFrame {
+public class browsePluginsGUI extends JFrame {
 
-    private JTextField searchField;
+    private JTextField txtSearch;
     private JList<AudioPlugin> pluginList;
     private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JComboBox tagBox;
@@ -16,7 +16,7 @@ public class BrowseGUI extends JFrame {
     private JButton btnEdit;
     
 
-    public BrowseGUI() {
+    public browsePluginsGUI() {
 
         JScrollPane scrollPane = new JScrollPane();
         getContentPane().add(scrollPane, BorderLayout.CENTER);
@@ -41,9 +41,9 @@ public class BrowseGUI extends JFrame {
         JLabel lblSearch = new JLabel("search");
         panel.add(lblSearch);
 
-        searchField = new JTextField();
-        panel.add(searchField);
-        searchField.setColumns(10);
+        txtSearch = new JTextField();
+        panel.add(txtSearch);
+        txtSearch.setColumns(10);
 
         JLabel lblTag = new JLabel("tag");
         panel.add(lblTag);
@@ -60,24 +60,24 @@ public class BrowseGUI extends JFrame {
         //create the tags
         PluginManager.getAllPlugins().stream().map(p -> p.getTag()).distinct().sorted().forEach(tag -> tagBox.addItem(tag));
         
-        tagBox.addActionListener(e -> applyFilters());
+        tagBox.addActionListener(e -> displayPlugins());
 
         // Re-filter for every typed letter
-        searchField.getDocument().addDocumentListener(new DocumentListener() {
+        txtSearch.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { 
-            	applyFilters(); 
+            	displayPlugins(); 
             }
             public void removeUpdate(DocumentEvent e) { 
-            	applyFilters(); 
+            	displayPlugins(); 
             }
             public void changedUpdate(DocumentEvent e) { 
-            	applyFilters(); 
+            	displayPlugins(); 
             }
         });
         
 
         //to initialize
-        applyFilters();
+        displayPlugins();
 
         setSize(600, 400);
         setVisible(true);
@@ -85,13 +85,16 @@ public class BrowseGUI extends JFrame {
 
     
     private void editPlugin() {
-    	AudioPlugin current = pluginList.getSelectedValue();
-    	
+        AudioPlugin current = pluginList.getSelectedValue();
+        if (current == null) {
+            return;
+        }
+        new editPluginGUI(this, current).setVisible(true);
+        displayPlugins();
     }
-        
-    
-    private void applyFilters() {
-        String query = searchField.getText().trim().toLowerCase();
+
+	private void displayPlugins() {
+        String query = txtSearch.getText().trim().toLowerCase();
         String selectedTag = (String) tagBox.getSelectedItem();
 
         //to prevent reloading everything on every typed letter
