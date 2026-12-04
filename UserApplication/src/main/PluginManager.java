@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class PluginManager {
-	public static HashMap<String, AudioPlugin> plugins;
+	public static HashMap<String, AudioPlugin> plugins= new HashMap<String, AudioPlugin>();;
 	
 	public static ArrayList<AudioPlugin> getAllPlugins(){
 		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
