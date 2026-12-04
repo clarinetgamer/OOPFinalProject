@@ -9,8 +9,8 @@ import javax.swing.event.DocumentEvent;
 public class BrowseGUI extends JFrame {
 
     private JTextField searchField;
-    private JList<String> pluginList;
-    private DefaultListModel<String> listModel = new DefaultListModel<>();
+    private JList<AudioPlugin> pluginList;
+    private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JComboBox tagBox;
     private JPanel panel;
     private JButton btnEdit;
@@ -24,6 +24,16 @@ public class BrowseGUI extends JFrame {
 
         pluginList = new JList<>(listModel);
         scrollPane.setViewportView(pluginList);
+        
+        //overriding the display to render only the plugin name and tag 
+        pluginList.setCellRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setText("NAME: " +((AudioPlugin) value).getVisiblename() + ", TAG: " +((AudioPlugin) value).getTag());
+                return c;
+            }
+        });
 
         panel = new JPanel();
         getContentPane().add(panel, BorderLayout.NORTH);
@@ -46,6 +56,7 @@ public class BrowseGUI extends JFrame {
         
         btnEdit = new JButton("Edit Plugin");
         panel.add(btnEdit);
+        btnEdit.addActionListener(e -> editPlugin());
         //create the tags
         PluginManager.getAllPlugins().stream().map(p -> p.getTag()).distinct().sorted().forEach(tag -> tagBox.addItem(tag));
         
@@ -72,6 +83,11 @@ public class BrowseGUI extends JFrame {
         setVisible(true);
     }
 
+    
+    private void editPlugin() {
+    	AudioPlugin current = pluginList.getSelectedValue();
+    	
+    }
         
     
     private void applyFilters() {
@@ -83,7 +99,7 @@ public class BrowseGUI extends JFrame {
         
         for (AudioPlugin p : PluginManager.getAllPlugins()) {
             if (matches(p, selectedTag, query)) {
-                listModel.addElement(p.getVisiblename());
+                listModel.addElement(p);
             }
         }
     }
