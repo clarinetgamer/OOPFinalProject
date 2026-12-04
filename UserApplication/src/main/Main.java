@@ -13,7 +13,7 @@ public class Main {
 			System.out.println(p.toString());
 		}
 		
-		SwingUtilities.invokeLater(() -> new searchPluginsGUI());
+		SwingUtilities.invokeLater(() -> new browsePluginsGUI());
 		
 		/*
 		//main loop

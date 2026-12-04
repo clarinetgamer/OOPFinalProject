@@ -7,14 +7,11 @@ import javax.swing.event.DocumentEvent;
 
 
 public class browsePluginsGUI extends JFrame {
-
-    private JTextField txtSearch;
     private JList<AudioPlugin> pluginList;
     private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JComboBox tagBox;
     private JPanel panel;
     private JButton btnEdit;
-    public static int counter=0;
     
 
     public browsePluginsGUI() {
@@ -31,21 +28,13 @@ public class browsePluginsGUI extends JFrame {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                setText(counter+"NAME: " +((AudioPlugin) value).getVisiblename() + ", TAG: " +((AudioPlugin) value).getTag());
-                counter++;
+                setText("NAME: " +((AudioPlugin) value).getVisiblename() + ", TAG: " +((AudioPlugin) value).getTag());
                 return c;
             }
         });
 
         panel = new JPanel();
         getContentPane().add(panel, BorderLayout.NORTH);
-        
-        JLabel lblSearch = new JLabel("search");
-        panel.add(lblSearch);
-
-        txtSearch = new JTextField();
-        panel.add(txtSearch);
-        txtSearch.setColumns(10);
 
         JLabel lblTag = new JLabel("tag");
         panel.add(lblTag);
@@ -63,19 +52,6 @@ public class browsePluginsGUI extends JFrame {
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
         
         tagBox.addActionListener(e -> displayPlugins());
-
-        // Re-filter for every typed letter
-        txtSearch.getDocument().addDocumentListener(new DocumentListener() {
-            public void insertUpdate(DocumentEvent e) { 
-            	displayPlugins(); 
-            }
-            public void removeUpdate(DocumentEvent e) { 
-            	displayPlugins(); 
-            }
-            public void changedUpdate(DocumentEvent e) { 
-            	displayPlugins(); 
-            }
-        });
         
 
         //to initialize
@@ -109,12 +85,11 @@ public class browsePluginsGUI extends JFrame {
     }
     
     private void displayPlugins() {
-        String query = txtSearch.getText().trim().toLowerCase();
         String selectedTag = (String) tagBox.getSelectedItem();
 
         //to prevent reloading everything on every typed letter
         listModel.clear();
-        ArrayList<AudioPlugin> result = PluginManager.search(query, selectedTag);
+        ArrayList<AudioPlugin> result = PluginManager.search(null, selectedTag);
         
         for (AudioPlugin p : result) {
         	listModel.addElement(p);

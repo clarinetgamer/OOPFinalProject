@@ -54,14 +54,15 @@ public class PluginManager {
 	
 	
 	
-	//this section is very repetitive so some better search method seems better. 
+	//this section is very repetitive so some better search method seems better.
+	// in order to be able to simultaneously search by name, tag, and compatibility it checks all of them in one function.
 	public static ArrayList<AudioPlugin> searchAbletonLogic(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
-	        if (!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
-	        if (!"all".equals(tag) && !tag.equals(p.getTag())) {
+	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
 	            continue;
 	        }
 	        if (!p.au && !p.vst) {
@@ -74,10 +75,10 @@ public class PluginManager {
 	public static ArrayList<AudioPlugin> searchProTools(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
-	        if (!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
-	        if (!"all".equals(tag) && !tag.equals(p.getTag())) {
+	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
 	            continue;
 	        }
 	        if (!p.aax) {
@@ -90,10 +91,10 @@ public class PluginManager {
 	public static ArrayList<AudioPlugin> search(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 		for (AudioPlugin p : plugins.values()) {
-	        if (!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
-	        if (!"all".equals(tag) && !tag.equals(p.getTag())) {
+	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
 	            continue;
 	        }
 
