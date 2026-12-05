@@ -80,7 +80,6 @@ public class searchPluginsGUI extends JFrame {
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
         searchTypeBox.addItem("Ableton Compatible");
         searchTypeBox.addItem("Logic Compatible");
-        //searchTypeBox.addItem("vst");
         searchTypeBox.addItem("ProTools Compatible");
         
         tagBox.addActionListener(e -> displayPlugins());
@@ -143,8 +142,8 @@ public class searchPluginsGUI extends JFrame {
         }
     }
 
-    private ArrayList<AudioPlugin> searchPlugin(String query, String tag, String searchType) {
-        return PluginManager.search(query, tag, searchType);
+    private ArrayList<AudioPlugin> searchPlugin(String name, String tag, String searchType) {
+        return PluginManager.search(name, tag, searchType);
     }
 
 }

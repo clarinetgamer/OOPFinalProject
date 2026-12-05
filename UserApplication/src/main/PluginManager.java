@@ -92,15 +92,15 @@ public class PluginManager {
 	    }
 	    return result;
 	}
-	public static ArrayList<AudioPlugin> search(String query, String tag, String searchType) {
+	public static ArrayList<AudioPlugin> search(String name, String tag, String searchType) {
 	    if (searchType.equals("Ableton Compatible")) {
-	        return searchAbleton(query, tag);
+	        return searchAbleton(name, tag);
 	    } else if (searchType.equals("Logic Compatible")) {
-	        return searchLogic(query, tag);
+	        return searchLogic(name, tag);
 	    } else if (searchType.equals("ProTools Compatible")) {
-	        return searchProTools(query, tag);
+	        return searchProTools(name, tag);
 	    } else {
-	        return search(query, tag);
+	        return search(name, tag);
 	    }
 	}
 	

@@ -10,6 +10,8 @@ public class browsePluginsGUI extends JFrame {
     private JList<AudioPlugin> pluginList;
     private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JComboBox tagBox;
+    private JLabel searchLabel;
+    private JComboBox searchTypeBox;
     private JPanel panel;
     private JButton editButton;
     private JScrollPane scrollPane;
@@ -38,6 +40,11 @@ public class browsePluginsGUI extends JFrame {
 
         panel = new JPanel();
         getContentPane().add(panel, BorderLayout.NORTH);
+        searchLabel = new JLabel("search");
+        panel.add(searchLabel);
+        searchTypeBox = new JComboBox();
+        panel.add(searchTypeBox);
+        searchTypeBox.addItem("all");
 
         tagLabel = new JLabel("tag");
         panel.add(tagLabel);
@@ -47,6 +54,8 @@ public class browsePluginsGUI extends JFrame {
         
         
         tagBox.addItem("all");
+        
+        
         
         editButton = new JButton("Edit Plugin");
         panel.add(editButton);
@@ -61,6 +70,11 @@ public class browsePluginsGUI extends JFrame {
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
         
         tagBox.addActionListener(e -> displayPlugins());
+        
+        searchTypeBox.addItem("Ableton Compatible");
+        searchTypeBox.addItem("Logic Compatible");
+        searchTypeBox.addItem("ProTools Compatible");
+        searchTypeBox.addActionListener(e -> displayPlugins());
         
 
         //to initialize
@@ -93,20 +107,27 @@ public class browsePluginsGUI extends JFrame {
     }
     }
     
-    private void displayPlugins() {
-        String selectedTag = (String) tagBox.getSelectedItem();
 
-        //to prevent reloading everything on every typed letter
+    private void displayPlugins() {
+        String query = null;
+        String selectedTag = (String) tagBox.getSelectedItem();
+        String searchType = (String) searchTypeBox.getSelectedItem();
+
         listModel.clear();
-        ArrayList<AudioPlugin> result = PluginManager.search(null, selectedTag);
-        
-        for (AudioPlugin p : result) {
-        	listModel.addElement(p);
+
+        for (AudioPlugin p : searchPlugin(query, selectedTag, searchType)) {
+            listModel.addElement(p);
         }
     }
 
-    
+    private ArrayList<AudioPlugin> searchPlugin(String name, String tag, String searchType) {
+        return PluginManager.search(name, tag, searchType);
+    }
+
 }
+
+
+
 
 
 
