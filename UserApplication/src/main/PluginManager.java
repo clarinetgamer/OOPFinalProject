@@ -13,35 +13,6 @@ public class PluginManager {
 		}
 		return temp;
 	}
-	public static ArrayList<AudioPlugin> getAbletonCompatible(){
-		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
-		for(AudioPlugin p: plugins.values()) {
-			if(p.vst || p.au) {
-				temp.add(p);
-			}
-		}
-		return temp;
-	}
-	
-	public static ArrayList<AudioPlugin> getLogicCompatible(){
-		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
-		for(AudioPlugin p: plugins.values()) {
-			if(p.au) {
-				temp.add(p);
-			}
-		}
-		return temp;
-	}
-	
-	public static ArrayList<AudioPlugin> getProToolsCompatible(){
-		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
-		for(AudioPlugin p: plugins.values()) {
-			if(p.au) {
-				temp.add(p);
-			}
-		}
-		return temp;
-	}
 
 	
 	public static ArrayList<AudioPlugin> getUntaggedPlugins() {
