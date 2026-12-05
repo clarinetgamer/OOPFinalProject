@@ -18,6 +18,7 @@ public class searchPluginsGUI extends JFrame {
     private JLabel tagLabel;
     private JLabel searchLabel;
     private JComboBox searchTypeBox;
+    private JButton cancelButton;
 
     
 
@@ -66,6 +67,12 @@ public class searchPluginsGUI extends JFrame {
         
         tagBox.addItem("all");
         
+        cancelButton = new JButton("cancel");
+        panel.add(cancelButton);
+        cancelButton.addActionListener(e->{
+        	setVisible(false);
+        });
+        
         editButton = new JButton("Edit Plugin");
         panel.add(editButton);
         editButton.addActionListener(e -> editPlugin());
@@ -95,7 +102,7 @@ public class searchPluginsGUI extends JFrame {
         //to initialize
         displayPlugins();
 
-        setSize(600, 400);
+        setSize(1000, 500);
         setVisible(true);
     }
 

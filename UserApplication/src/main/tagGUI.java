@@ -13,6 +13,7 @@ public class tagGUI extends JFrame {
     private JScrollPane scrollPane;
     private JLabel tagLabel;
     private JTextField tagText;
+    private JButton cancelButton;
     
 
     public tagGUI() {
@@ -49,6 +50,15 @@ public class tagGUI extends JFrame {
         
         editButton = new JButton("Set Tag");
         panel.add(editButton);
+        
+        cancelButton = new JButton("Cancel");
+        panel.add(cancelButton);
+        cancelButton.addActionListener(e->{
+        	setVisible(false);
+        });
+        
+        
+        
         editButton.addActionListener(e -> tagPlugin());
         
 
@@ -57,7 +67,7 @@ public class tagGUI extends JFrame {
         //to initialize
         displayPlugins();
 
-        setSize(600, 400);
+        setSize(1000, 500);
         setVisible(true);
     }
     

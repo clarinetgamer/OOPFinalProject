@@ -39,7 +39,7 @@ public class mainGUI extends JFrame{
 			SwingUtilities.invokeLater(() -> new tagGUI());
 		});
 		
-		setSize(600, 400);
+		setSize(1000, 500);
         setVisible(true);
 		
 	}

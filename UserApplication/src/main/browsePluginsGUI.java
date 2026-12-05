@@ -14,6 +14,7 @@ public class browsePluginsGUI extends JFrame {
     private JButton editButton;
     private JScrollPane scrollPane;
     private JLabel tagLabel;
+    private JButton cancelButton;
     
 
     public browsePluginsGUI() {
@@ -49,6 +50,12 @@ public class browsePluginsGUI extends JFrame {
         
         editButton = new JButton("Edit Plugin");
         panel.add(editButton);
+        
+        cancelButton = new JButton("Cancel");
+        panel.add(cancelButton);
+        cancelButton.addActionListener(e->{
+        	setVisible(false);
+        });
         editButton.addActionListener(e -> editPlugin());
         //create the tags
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
@@ -59,7 +66,7 @@ public class browsePluginsGUI extends JFrame {
         //to initialize
         displayPlugins();
 
-        setSize(600, 400);
+        setSize(1000, 500);
         setVisible(true);
     }
 
