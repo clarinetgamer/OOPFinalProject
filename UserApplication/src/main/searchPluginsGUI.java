@@ -8,12 +8,12 @@ import javax.swing.event.DocumentEvent;
 
 public class searchPluginsGUI extends JFrame {
 
-    private JTextField txtSearch;
+    private JTextField searchText;
     private JList<AudioPlugin> pluginList;
     private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JComboBox tagBox;
     private JPanel panel;
-    private JButton editBtn;
+    private JButton editButton;
     private JLabel typeLabel;
     private JLabel tagLabel;
     private JLabel searchLabel;
@@ -46,9 +46,9 @@ public class searchPluginsGUI extends JFrame {
         searchLabel = new JLabel("search");
         panel.add(searchLabel);
 
-        txtSearch = new JTextField();
-        panel.add(txtSearch);
-        txtSearch.setColumns(10);
+        searchText = new JTextField();
+        panel.add(searchText);
+        searchText.setColumns(10);
         
         typeLabel = new JLabel("Type");
         panel.add(typeLabel);
@@ -66,9 +66,9 @@ public class searchPluginsGUI extends JFrame {
         
         tagBox.addItem("all");
         
-        editBtn = new JButton("Edit Plugin");
-        panel.add(editBtn);
-        editBtn.addActionListener(e -> editPlugin());
+        editButton = new JButton("Edit Plugin");
+        panel.add(editButton);
+        editButton.addActionListener(e -> editPlugin());
         //create the tags
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
         searchTypeBox.addItem("Logic/Ableton Compatible");
@@ -78,7 +78,7 @@ public class searchPluginsGUI extends JFrame {
         tagBox.addActionListener(e -> displayPlugins());
         searchTypeBox.addActionListener(e -> displayPlugins());
         // Re-filter for every typed letter
-        txtSearch.getDocument().addDocumentListener(new DocumentListener() {
+        searchText.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { 
             	displayPlugins(); 
             }
@@ -121,25 +121,28 @@ public class searchPluginsGUI extends JFrame {
     }
     }
     
+
+    
     private void displayPlugins() {
-    	ArrayList<AudioPlugin> result;
-        String query = txtSearch.getText().trim().toLowerCase();
+        String query = searchText.getText().trim().toLowerCase();
         String selectedTag = (String) tagBox.getSelectedItem();
+
         listModel.clear();
-        if ("Logic/Ableton Compatible".equals(searchTypeBox.getSelectedItem()) ) {
-        	result = PluginManager.searchAbletonLogic(query, selectedTag);
-        }
-        else if ("ProTools Compatible".equals(searchTypeBox.getSelectedItem()) ) {
-        	result = PluginManager.searchProTools(query, selectedTag);
-        }
-        else {
-        	result = PluginManager.search(query, selectedTag);
-        }
 
+        for (AudioPlugin p : searchPlugin(query, selectedTag)) {
+            listModel.addElement(p);
+        }
+    }
 
-       
-		for (AudioPlugin p : result) {
-        	listModel.addElement(p);
+    private ArrayList<AudioPlugin> searchPlugin(String query, String tag) {
+        String searchType = (String) searchTypeBox.getSelectedItem();
+
+        if (searchType.equals("Logic/Ableton Compatible")) {
+            return PluginManager.searchAbletonLogic(query, tag);
+        } else if (searchType.equals("ProTools Compatible")) {
+            return PluginManager.searchProTools(query, tag);
+        } else {
+            return PluginManager.search(query, tag);
         }
     }
 

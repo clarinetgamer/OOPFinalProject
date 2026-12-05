@@ -9,7 +9,7 @@ public class tagGUI extends JFrame {
     private JList<AudioPlugin> pluginList;
     private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JPanel panel;
-    private JButton editBtn;
+    private JButton editButton;
     private JScrollPane scrollPane;
     private JLabel tagLabel;
     private JTextField tagText;
@@ -47,9 +47,9 @@ public class tagGUI extends JFrame {
         panel.add(tagText);
         tagText.setColumns(10);
         
-        editBtn = new JButton("Set Tag");
-        panel.add(editBtn);
-        editBtn.addActionListener(e -> tagPlugin());
+        editButton = new JButton("Set Tag");
+        panel.add(editButton);
+        editButton.addActionListener(e -> tagPlugin());
         
 
         
@@ -71,15 +71,11 @@ public class tagGUI extends JFrame {
     }
 
 
-
-
-
-
     private void displayPlugins() {
 
         //to prevent reloading everything on every typed letter
         listModel.clear();
-        ArrayList<AudioPlugin> result = PluginManager.getPluginsByTag("untagged");
+        ArrayList<AudioPlugin> result = PluginManager.getUntaggedPlugins();
         
         for (AudioPlugin p : result) {
         	listModel.addElement(p);

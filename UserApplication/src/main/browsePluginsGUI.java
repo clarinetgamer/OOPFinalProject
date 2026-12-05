@@ -11,7 +11,7 @@ public class browsePluginsGUI extends JFrame {
     private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
     private JComboBox tagBox;
     private JPanel panel;
-    private JButton editBtn;
+    private JButton editButton;
     private JScrollPane scrollPane;
     private JLabel tagLabel;
     
@@ -47,9 +47,9 @@ public class browsePluginsGUI extends JFrame {
         
         tagBox.addItem("all");
         
-        editBtn = new JButton("Edit Plugin");
-        panel.add(editBtn);
-        editBtn.addActionListener(e -> editPlugin());
+        editButton = new JButton("Edit Plugin");
+        panel.add(editButton);
+        editButton.addActionListener(e -> editPlugin());
         //create the tags
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
         

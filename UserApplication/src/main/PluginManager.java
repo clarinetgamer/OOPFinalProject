@@ -44,10 +44,10 @@ public class PluginManager {
 	}
 
 	
-	public static ArrayList<AudioPlugin> getPluginsByTag(String tag) {
+	public static ArrayList<AudioPlugin> getUntaggedPlugins() {
 		ArrayList<AudioPlugin> temp = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
-	        if (p.getTag().equals(tag)) {
+	        if (p.getTag().equals("untagged")) {
 	            temp.add(p);
 	        }
 	    }

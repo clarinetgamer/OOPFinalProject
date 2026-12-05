@@ -1,82 +1,94 @@
-<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><element><id>UMLClass</id><coordinates><x>635</x><y>1080</y><w>210</w><h>220</h></coordinates><panel_attributes>Plugin
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>747</x><y>704</y><w>248</w><h>216</h></coordinates><panel_attributes>AudioPlugin
 --
-- pluginId: UUID
-- path: String
-- format: String
-- name: String
-- tagIds: ArrayList&lt;UUID&gt;
++ vst: Boolean
++ au: Boolean
++ aax: Boolean
+- fileName: String
+- visibleName: String
+- tag: String
+- comments: String
 --
-+ addTagId(tagId: UUID): void
-+ getId(): UUID
-+ getPath(): String
-+ getName(): String
-+ getFormat(): String
-+ setName(name: String): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>555</x><y>890</y><w>360</w><h>160</h></coordinates><panel_attributes>PluginManager
---
-- Plugins: ArrayList&lt;Plugin&gt;
---
-+ getAll(): ArrayList&lt;Plugin&gt;
-+ search(name: String): ArrayList&lt;Plugin&gt;
-+ getUntagged(): ArrayList&lt;Plugin&gt;
-+ renamePlugin(pluginId: UUID, name: String): void
-+ tagPlugin(pluginId: UUID, tag: String): void
-+ applyScan(scannedPlugins: ArrayList&lt;ScanFinding&gt;): void
+toString(): String
+setVisibleName(visibleName: str): Void
+setComments(comments: str): Void
+setTag(tag: str): Void
+getVisibleName(): String
+getFileName(): String
+getComments(): String
+getTag(): String
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>285</x><y>890</y><w>200</w><h>160</h></coordinates><panel_attributes>TagManager
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>715</x><y>528</y><w>288</w><h>128</h></coordinates><panel_attributes>PluginManager
 --
-tags: ArrayList&lt;Tag&gt;
++ Plugins: HashMap&lt;AudioPlugin&gt;
 --
-+ createTag(name: String): Tag
-+ findTag(tag:String): Tag
-+ getAll(): ArrayList&lt;Tag&gt;
-+ deleteTag(tagId: UUID): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>275</x><y>1080</y><w>210</w><h>160</h></coordinates><panel_attributes>Tag
++ getAllPlugins(): ArrayList&lt;Plugin&gt;
++ search(name: String, tag:String): ArrayList&lt;AudioPlugin&gt;
++ searchAbletonLogic(name: String, tag:String): ArrayList&lt;AudioPlugin&gt;
++ searchProTools(name: String, tag:String): ArrayList&lt;AudioPlugin&gt;
++ getUntaggedPlugins(): ArrayList&lt;Plugin&gt;
++ getDistinctTags(): ArrayList&lt;String&gt; 
++ editPlugin(visibleName: String, tag: String, plugin: AudioPlugin): void
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>483</x><y>752</y><w>168</w><h>128</h></coordinates><panel_attributes>Tag
 --
 - tagId: UUID
 - name:String
 --
 + getId(): UUID
 + getName(): String
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>955</x><y>890</y><w>260</w><h>160</h></coordinates><panel_attributes>PluginScanner
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1059</x><y>720</y><w>168</w><h>104</h></coordinates><panel_attributes>DatabasePlugin
 --
-tags: ArrayList&lt;Tag&gt;
+- fileName: String
+- visibleName: String
+- tag: String
 --
-+ scan(db: JSON): ArrayList&lt;ScannedPlugin&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>985</x><y>1110</y><w>210</w><h>180</h></coordinates><panel_attributes>ScannedPlugin
+getVisibleName(): String
+getFileName(): String
+getTag(): String
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>643</x><y>96</y><w>168</w><h>128</h></coordinates><panel_attributes>mainGUI
 --
-- path: String
-- format: String
-- name: String
-- suggestedTag: String
---
-+ getPath(): String
-+ getName(): String
-+ getFormat(): String
-+ getSuggestedTag(): String</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>815</x><y>0</y><w>210</w><h>160</h></coordinates><panel_attributes>mainGUI
---
-+ btnBrowse : JButton
-+ btnSearch : JButton
-+ btnTagUntagged : JButton
+- panel: JPanel
+- browseButton: JButton
+- searchButton: JButton
+- tagButton: JButton
 --
 + browsePlugins(): void
 + searchPlugins(): void
 + tagUntaggedPlugins(): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>275</x><y>310</y><w>250</w><h>130</h></coordinates><panel_attributes>searchGUI
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>211</x><y>296</y><w>232</w><h>200</h></coordinates><panel_attributes>searchGUI
 --
-+ txtSearch: JTextField
-+ btnSearch: JButton
-+ btnReset: JButton
+- searchText : JTextField
+- pluginList: JList&lt;AudioPlugin&gt; 
+- listModel: DefaultListModel&lt;AudioPlugin&gt;
+- tagBox: JComboBox
+- panel: JPanel
+- editButton: JButton
+- typeLabel: JLabel
+- tagLabel: JLabel
+- searchLabel: JLabel
+- searchTypeBox: JComboBox
+--
+- searchPlugins(query: String, tag: String): void
+- displayPlugins(): void
+- editPlugin(): void
+- refreshTags(): void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>595</x><y>304</y><w>248</w><h>160</h></coordinates><panel_attributes>browseGUI
+--
 + btnCancel: JButton
+- pluginList: JList&lt;AudioPlugin&gt; 
+- listModel: DefaultListModel&lt;AudioPlugin&gt;
+- tagBox: JComboBox
+- panel: JPanel
+- editButton: JButton
+- tagLabel: JLabel
+- scrollPane: JScrollPane
 --
-+ searchPlugins(pluginName: str): void
-+ displayPlugins(List&lt;Plugin&gt;): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>755</x><y>310</y><w>250</w><h>130</h></coordinates><panel_attributes>browseGUI
---
-+ btnCancel: JButton
---
-+ displayPlugins(List&lt;Plugin&gt;): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>365</x><y>1040</y><w>100</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-aggregation</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>725</x><y>1040</y><w>100</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-aggregation</panel_attributes><additional_attributes>10;10;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>1075</x><y>1040</y><w>100</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-aggregation</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>505</x><y>540</y><w>250</w><h>160</h></coordinates><panel_attributes>editGUI
+- displayPlugins(): void
+- refreshTags(): void
+- editPlugin(): void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>851</x><y>648</y><w>80</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+aggregation</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>395</x><y>536</y><w>200</w><h>128</h></coordinates><panel_attributes>editGUI
 --
 + txtName: JTextField
 + txtTag: JTextField
@@ -85,18 +97,23 @@ aggregation</panel_attributes><additional_attributes>10;10;10;70</additional_att
 + btnCancel: JButton
 --
 + searchPlugins(pluginName: str): void
-+ displayPlugins(List&lt;Plugin&gt;): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1205</x><y>310</y><w>250</w><h>130</h></coordinates><panel_attributes>tagGUI
++ displayPlugins(ArrayList&lt;AudioPlugin&gt;): void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>939</x><y>304</y><w>216</w><h>160</h></coordinates><panel_attributes>tagGUI
 --
-+ txtTag: JTextField
-+ btnTag: JButton
-+ btnReset: JButton
-+ btnCancel: JButton
+- pluginList JList&lt;AudioPlugin&gt; 
+- listModel = DefaultListModel&lt;AudioPlugin&gt; ;
+- panel: JPanel
+- editButton: JButton
+- scrollPane: JScrollPane
+- tagLabel: JLabel
+- tagText: JTextField
+
 --
-+ displayPlugins(List&lt;Plugin&gt;): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>385</x><y>150</y><w>520</w><h>180</h></coordinates><panel_attributes>lt=&lt;-
-Association</panel_attributes><additional_attributes>500;10;500;80;10;90;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>875</x><y>150</y><w>490</w><h>180</h></coordinates><panel_attributes>lt=&lt;-
-Association</panel_attributes><additional_attributes>10;10;10;80;470;80;470;160</additional_attributes></element><element><id>Relation</id><coordinates><x>875</x><y>150</y><w>90</w><h>180</h></coordinates><panel_attributes>lt=&lt;-
-Association</panel_attributes><additional_attributes>10;10;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>365</x><y>430</y><w>270</w><h>130</h></coordinates><panel_attributes>lt=&lt;-
-assocation</panel_attributes><additional_attributes>10;10;250;110</additional_attributes></element><element><id>Relation</id><coordinates><x>605</x><y>430</y><w>300</w><h>130</h></coordinates><panel_attributes>lt=&lt;-
-assocation</panel_attributes><additional_attributes>280;10;10;110</additional_attributes></element></diagram>
+- tagPlugins(): void
+- displayPlugins(): void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>299</x><y>216</y><w>416</w><h>96</h></coordinates><panel_attributes>lt=&lt;-
+Association</panel_attributes><additional_attributes>500;10;500;80;10;80;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>691</x><y>216</y><w>392</w><h>104</h></coordinates><panel_attributes>lt=&lt;-
+Association</panel_attributes><additional_attributes>10;10;10;80;470;80;470;110</additional_attributes></element><element><id>Relation</id><coordinates><x>691</x><y>216</y><w>72</w><h>104</h></coordinates><panel_attributes>lt=&lt;-
+Association</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>283</x><y>488</y><w>216</w><h>64</h></coordinates><panel_attributes>lt=&lt;-
+assocation</panel_attributes><additional_attributes>10;10;250;60</additional_attributes></element><element><id>Relation</id><coordinates><x>475</x><y>456</y><w>240</w><h>96</h></coordinates><panel_attributes>lt=&lt;-
+assocation</panel_attributes><additional_attributes>280;10;10;100</additional_attributes></element></diagram>
