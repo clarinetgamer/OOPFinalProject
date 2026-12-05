@@ -2,6 +2,7 @@ package main;
 
 import java.io.*;
 import java.util.HashMap;
+import java.util.Scanner;
 
 
 public class FileIO {
@@ -36,7 +37,8 @@ public class FileIO {
 					if (!files[i].getName().contains(".DS_Store")) { // gets rid of .ds store file
 						if (files[i].getName().contains(".")) {
 							String filename = formatFilename(files[i].getName());
-							checkOrAddPlugin(filename, files[i].getName(), folderType, PluginManager.plugins);
+							//checkOrAddPlugin(filename, files[i].getName(), folderType, PluginManager.plugins);
+							checkOrAddPlugin(filename, folder + "/" + files[i].getName(), folderType, PluginManager.plugins);
 						} else { //recursion for nested folder edge case
 							extractPluginsFromFolder(folder + "/" + files[i].getName(), folderType);
 						}
@@ -62,15 +64,27 @@ public class FileIO {
 	
 	public static void checkOrAddPlugin(String filename, String filePath, int folderType, HashMap<String, AudioPlugin> plugins) {
 		if (plugins.containsKey(filename)) { // if plugin has been added from another folder just check one of the bools
+			AudioPlugin existing = plugins.get(filename);
 			if (folderType == 0) {
-				plugins.get(filename).vst = true;
+				existing.vst = true;
 			} else if (folderType == 1) {
-				plugins.get(filename).au = true;
+				existing.au = true;
 			} else if (folderType == 2) {
-				plugins.get(filename).aax = true;
+				existing.aax = true;
+			}
+			
+			//set fallback for when visible name is null
+			String stored = existing.getVisiblename();
+			if (stored == null || stored.isEmpty() || stored.equals(filename)) {
+				String repaired = getVisibleName(filePath, folderType);
+				if (repaired != null && !repaired.equals(stored)) {
+					existing.setVisiblename(repaired);
+				}
 			}
 		} else { // if it hasn't been added add it
-			AudioPlugin temp = new AudioPlugin(filename, getVisibleName(filePath,folderType));
+			String visibleName = getVisibleName(filePath, folderType);
+			AudioPlugin temp = new AudioPlugin(filename, visibleName != null ? visibleName : filename);
+			//AudioPlugin temp = new AudioPlugin(filename, getVisibleName(filePath,folderType));
 			//need to add info from database here ***
 			if (folderType == 0) {
 				temp.vst = true;
@@ -91,11 +105,67 @@ public class FileIO {
 		extractPluginsFromFolder("/Library/Application Support/Avid/Audio/Plug-Ins (Unused)", 2);
 	}
 	
-	public static String getVisibleName(String filePath, int fileType) {
-		String temp = "";
-		String infoFilePath = filePath + "/Contents/Info.plist";
-		//parse info.plist for name here it's different for each of the three filetypes where the name is in the .info ***
-		return temp;
+	
+	
+	
+	public static String getVisibleName(String pluginPath, int fileType) {
+		
+		File plistFile = new File(pluginPath + "/Contents/Info.plist");
+		if (!plistFile.exists()) {
+			return null;
+		}
+		try {
+			String name = readPlist(plistFile, "CFBundleName");
+			// this one is also a possibility:
+			if (name == null) {
+				name = readPlist(plistFile, "CFBundleDisplayName");
+			}
+			if (name != null) {
+	            System.out.println("This one has plist working: " + name);}
+			
+			else {
+	            System.out.println("plist found, But doesnt have a name: " + pluginPath);
+	        }
+			return name;
+		} catch (Exception e) {
+			// Unreadable plist: fall back to the file name: in checkOrAddPlugin
+			return null;
+		}
+	}
+
+	// parses the plist and returns the value
+	private static String readPlist(File plistFile, String key) throws IOException {
+		ProcessBuilder builder = new ProcessBuilder(
+	            "/usr/bin/plutil",
+	            "-extract", key, // we pass it either CFBundleName or CFBundleDisplayName from getVisibleName
+	            "raw",
+	            "-o", "-",
+	            plistFile.getAbsolutePath());
+	    builder.redirectErrorStream(true); 
+	    Process process = builder.start();
+
+	    //the stream comes in bytes so we have to convert it to text
+	    Scanner sc = new Scanner(process.getInputStream()).useDelimiter("\\A");
+	    String value;
+	    if (sc.hasNext()) { 
+	    	value = sc.next().trim();
+	    }
+	    else {
+	    	value = ""; 
+	    }
+
+	    boolean keyFound = false;
+	    try {
+	        keyFound = process.waitFor() == 0;
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        return null;
+	    }
+	    if (keyFound && !value.isEmpty()) {
+	        return value;
+	    } else {
+	        return null;
+	    }
 	}
 	
 	public static void readFromDatabaseJSON() {
