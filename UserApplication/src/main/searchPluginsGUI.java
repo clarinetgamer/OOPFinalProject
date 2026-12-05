@@ -134,32 +134,19 @@ public class searchPluginsGUI extends JFrame {
     private void displayPlugins() {
         String query = searchText.getText().trim().toLowerCase();
         String selectedTag = (String) tagBox.getSelectedItem();
+        String searchType = (String) searchTypeBox.getSelectedItem();
 
         listModel.clear();
 
-        for (AudioPlugin p : searchPlugin(query, selectedTag)) {
+        for (AudioPlugin p : searchPlugin(query, selectedTag, searchType)) {
             listModel.addElement(p);
         }
     }
 
-    private ArrayList<AudioPlugin> searchPlugin(String query, String tag) {
-        String searchType = (String) searchTypeBox.getSelectedItem();
-
-        if (searchType.equals("Ableton Compatible")) {
-            return PluginManager.searchAbleton(query, tag);
-        } 
-        else if(searchType.equals("Logic Compatible")){
-        	return PluginManager.searchLogic(query, tag);
-        	
-        } 
-        else if (searchType.equals("ProTools Compatible")) {
-            return PluginManager.searchProTools(query, tag);
-        } else {
-            return PluginManager.search(query, tag);
-        }
+    private ArrayList<AudioPlugin> searchPlugin(String query, String tag, String searchType) {
+        return PluginManager.search(query, tag, searchType);
     }
 
-    
 }
 
 

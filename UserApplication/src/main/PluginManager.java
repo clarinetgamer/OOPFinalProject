@@ -55,6 +55,7 @@ public class PluginManager {
 	}
 	
 	
+
 	
 	//this section is very repetitive so some better search method seems better.
 	// in order to be able to simultaneously search by name, tag, and compatibility it checks all of them in one function.
@@ -91,6 +92,18 @@ public class PluginManager {
 	    }
 	    return result;
 	}
+	public static ArrayList<AudioPlugin> search(String query, String tag, String searchType) {
+	    if (searchType.equals("Ableton Compatible")) {
+	        return searchAbleton(query, tag);
+	    } else if (searchType.equals("Logic Compatible")) {
+	        return searchLogic(query, tag);
+	    } else if (searchType.equals("ProTools Compatible")) {
+	        return searchProTools(query, tag);
+	    } else {
+	        return search(query, tag);
+	    }
+	}
+	
 	public static ArrayList<AudioPlugin> searchProTools(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
