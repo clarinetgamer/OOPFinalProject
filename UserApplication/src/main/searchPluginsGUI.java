@@ -71,7 +71,8 @@ public class searchPluginsGUI extends JFrame {
         editButton.addActionListener(e -> editPlugin());
         //create the tags
         PluginManager.getDistinctTags().forEach(tag -> tagBox.addItem(tag));
-        searchTypeBox.addItem("Logic/Ableton Compatible");
+        searchTypeBox.addItem("Ableton Compatible");
+        searchTypeBox.addItem("Logic Compatible");
         //searchTypeBox.addItem("vst");
         searchTypeBox.addItem("ProTools Compatible");
         
@@ -137,9 +138,14 @@ public class searchPluginsGUI extends JFrame {
     private ArrayList<AudioPlugin> searchPlugin(String query, String tag) {
         String searchType = (String) searchTypeBox.getSelectedItem();
 
-        if (searchType.equals("Logic/Ableton Compatible")) {
-            return PluginManager.searchAbletonLogic(query, tag);
-        } else if (searchType.equals("ProTools Compatible")) {
+        if (searchType.equals("Ableton Compatible")) {
+            return PluginManager.searchAbleton(query, tag);
+        } 
+        else if(searchType.equals("Logic Compatible")){
+        	return PluginManager.searchLogic(query, tag);
+        	
+        } 
+        else if (searchType.equals("ProTools Compatible")) {
             return PluginManager.searchProTools(query, tag);
         } else {
             return PluginManager.search(query, tag);
