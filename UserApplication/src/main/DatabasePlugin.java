@@ -1,23 +1,28 @@
 package main;
 
+
 public class DatabasePlugin {
-	private String visiblename; 
-	private String filename;
-	private String tag;
+	public String visibleName; 
+	public String fileName;
+	public String tag;
 	
-	public DatabasePlugin(String visiblename, String filename, String tag) {
-		this.visiblename = visiblename; 
-		this.filename = filename;
+	public DatabasePlugin() {}//required for json writing
+	
+	public DatabasePlugin(String visibleName, String fileName, String tag) {
+		this.visibleName = visibleName; 
+		this.fileName = fileName;
 		this.tag = tag;
 	}
-	public String getVisiblename() {
-		return visiblename;
+	public String getVisibleName() {
+		return visibleName;
 	}
+	
 	public String getFilename() {
-		return filename;
+		return fileName;
 	}
+	
 	public String getTag() {
 		return tag;
 	}
-	
+
 }

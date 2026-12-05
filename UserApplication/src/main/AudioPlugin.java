@@ -3,8 +3,8 @@ package main;
 import java.io.Serializable;
 
 public class AudioPlugin implements Serializable {
-	private String visiblename;
-	private String filename;
+	private String visibleName;
+	private String fileName;
 	public boolean vst; 
 	public boolean au; 
 	public boolean aax; 
@@ -12,22 +12,22 @@ public class AudioPlugin implements Serializable {
 	private String comments; 
 	
 	public AudioPlugin(String filename, String visname) {
-		this.filename = filename;
-		this.visiblename = visname;
+		this.fileName = filename;
+		this.visibleName = visname;
 		this.vst = false;
 		this.au = false;
 		this.aax = false;
 		this.tag = "untagged";
 		this.comments = "";
 	}
-	public String getVisiblename() {
-		return visiblename;
+	public String getVisibleName() {
+		return visibleName;
 	}
-	public void setVisiblename(String visiblename) {
-		this.visiblename = visiblename;
+	public void setVisibleName(String visibleName) {
+		this.visibleName = visibleName;
 	}
-	public String getFilename() {
-		return filename;
+	public String getFileName() {
+		return fileName;
 	}
 	public String getTag() {
 		return tag;
@@ -44,7 +44,7 @@ public class AudioPlugin implements Serializable {
 	
 	@Override
 	public String toString() {
-		return "AudioPlugin [visiblename=" + visiblename + ", filename=" + filename + ", vst=" + vst + ", au=" + au
+		return "AudioPlugin [visiblename=" + visibleName + ", filename=" + fileName + ", vst=" + vst + ", au=" + au
 				+ ", aax=" + aax + ", tag=" + tag + ", comments=" + comments + "]";
 	}
 	

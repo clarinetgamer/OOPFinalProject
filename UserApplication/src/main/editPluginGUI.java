@@ -28,7 +28,7 @@ public class editPluginGUI extends JDialog {
 		nameLabel = new JLabel("Enter Name:");
 		panel.add(nameLabel);
 		
-		nameText = new JTextField(plugin.getVisiblename());
+		nameText = new JTextField(plugin.getVisibleName());
 		panel.add(nameText);
 		nameText.setColumns(10);
 		
@@ -42,7 +42,8 @@ public class editPluginGUI extends JDialog {
 		submitButton = new JButton("Submit");
 		panel.add(submitButton);
 		submitButton.addActionListener(e -> edit(plugin));
-		setSize(400, 200);
+		setResizable(false);
+		setBounds(200, 200, 400, 200);
 	}
 	
 	private void edit(AudioPlugin plugin) {

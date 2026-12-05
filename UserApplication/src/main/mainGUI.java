@@ -15,6 +15,7 @@ public class mainGUI extends JFrame{
 		panel = new JPanel();
 		getContentPane().add(panel, BorderLayout.CENTER);
 		panel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); //needed for saving
 		
 		browseButton = new JButton("Browse Plugins");
 		panel.add(browseButton);
@@ -39,7 +40,9 @@ public class mainGUI extends JFrame{
 			SwingUtilities.invokeLater(() -> new tagGUI());
 		});
 		
-		setSize(1000, 500);
+		setResizable(false);
+		setBounds(600, 400, 200, 150);
+		setTitle("Plugin Manager");
         setVisible(true);
 		
 	}

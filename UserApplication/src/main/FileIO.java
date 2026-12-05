@@ -4,6 +4,10 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.Scanner;
 
+import javax.swing.DefaultListModel;
+
+import com.google.gson.Gson;
+
 
 public class FileIO {
 	public static HashMap<String, DatabasePlugin> database = new HashMap<String, DatabasePlugin>();	
@@ -74,18 +78,22 @@ public class FileIO {
 			}
 			
 			//set fallback for when visible name is null
-			String stored = existing.getVisiblename();
+			String stored = existing.getVisibleName();
 			if (stored == null || stored.isEmpty() || stored.equals(filename)) {
 				String repaired = getVisibleName(filePath, folderType);
 				if (repaired != null && !repaired.equals(stored)) {
-					existing.setVisiblename(repaired);
+					existing.setVisibleName(repaired);
 				}
 			}
 		} else { // if it hasn't been added add it
 			String visibleName = getVisibleName(filePath, folderType);
 			AudioPlugin temp = new AudioPlugin(filename, visibleName != null ? visibleName : filename);
-			//AudioPlugin temp = new AudioPlugin(filename, getVisibleName(filePath,folderType));
-			//need to add info from database here ***
+			if(database != null) {
+				if(database.get(filename) != null) {
+					temp.setVisibleName(database.get(filename).getVisibleName());
+					temp.setTag(database.get(filename).getTag());
+				}
+			}
 			if (folderType == 0) {
 				temp.vst = true;
 			} else if (folderType == 1) {
@@ -119,11 +127,11 @@ public class FileIO {
 			// this one is also a possibility:
 			if (name == null) {
 				name = readPlist(plistFile, "CFBundleDisplayName");
+				if(name == null) {
+					name = readPlist(plistFile, "CFBundleExecutable"); 
+				}
 			}
-			if (name != null) {
-	            System.out.println("This one has plist working: " + name);}
-			
-			else {
+			if (name == null) {
 	            System.out.println("plist found, But doesnt have a name: " + pluginPath);
 	        }
 			return name;
@@ -169,6 +177,15 @@ public class FileIO {
 	}
 	
 	public static void readFromDatabaseJSON() {
-		//implement later
+		Gson gson = new Gson();
+		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
+			DatabasePlugin[] in = gson.fromJson(reader, DatabasePlugin[].class);
+			database = new HashMap<String, DatabasePlugin>();
+			for (int i = 0; i < in.length; i ++) {
+				database.put(in[i].getFilename(), in[i]);
+			}
+		} catch (Exception e1) {
+			database = null;
+		}
 	}
 }

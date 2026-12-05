@@ -33,7 +33,7 @@ public class browsePluginsGUI extends JFrame {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                setText("NAME: " +((AudioPlugin) value).getVisiblename() + ", TAG: " +((AudioPlugin) value).getTag());
+                setText("NAME: " +((AudioPlugin) value).getVisibleName() + ", TAG: " +((AudioPlugin) value).getTag());
                 return c;
             }
         });
@@ -80,7 +80,8 @@ public class browsePluginsGUI extends JFrame {
         //to initialize
         displayPlugins();
 
-        setSize(1000, 500);
+        setResizable(false);
+		setBounds(200, 200, 1000, 500);
         setVisible(true);
     }
 

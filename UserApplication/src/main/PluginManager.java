@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class PluginManager {
-	public static HashMap<String, AudioPlugin> plugins= new HashMap<String, AudioPlugin>();;
+	public static HashMap<String, AudioPlugin> plugins;
+	public static HashMap<String, DatabasePlugin> database;
+
 	
 	public static ArrayList<AudioPlugin> getAllPlugins(){
 		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
@@ -33,7 +35,7 @@ public class PluginManager {
 	public static ArrayList<AudioPlugin> searchAbleton(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
 	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
@@ -50,7 +52,7 @@ public class PluginManager {
 	public static ArrayList<AudioPlugin> searchLogic(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
 	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
@@ -78,7 +80,7 @@ public class PluginManager {
 	public static ArrayList<AudioPlugin> searchProTools(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 	    for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
 	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
@@ -94,7 +96,7 @@ public class PluginManager {
 	public static ArrayList<AudioPlugin> search(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
 		for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisiblename().toLowerCase().contains(name.toLowerCase())) {
+	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
 	            continue;
 	        }
 	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
@@ -123,7 +125,7 @@ public class PluginManager {
 
 	
 	public static void editPlugin(String visibleName, String tag, AudioPlugin plugin) {
-		plugin.setVisiblename(visibleName);
+		plugin.setVisibleName(visibleName);
 		plugin.setTag(tag);
 		
 	}
