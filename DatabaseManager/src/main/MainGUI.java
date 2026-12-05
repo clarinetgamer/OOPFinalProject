@@ -33,9 +33,13 @@ public class MainGUI extends JFrame {
 	private JButton editBtn;
 	private JButton saveBtn;
 	private JButton cancelBtn;
+	private JButton cancelSBtn;
+	private JButton enterSBtn;
+	private JButton searchBtn;
 	private JButton deleteBtn;
 	private JButton exitBtn;
 	private JList<DatabasePlugin> guiList;
+	private JScrollPane scrollPane;
 	private DefaultListModel<DatabasePlugin> plugins;
 	private String currentTag = "Untagged";
 	private DatabasePlugin editingPlugin = null;
@@ -84,27 +88,27 @@ public class MainGUI extends JFrame {
 		addBtn = new JButton("Add Plugin");
 		addBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (!visName.getText().equals("") && !fileName.getText().equals("")) {
-					addPlugin(visName.getText(), fileName.getText(), currentTag);
-					visName.setText("");
-					fileName.setText("");
-					tag.setSelectedIndex(0);
-					currentTag = "Untagged";
-				}
+				addPlugin(visName.getText(), fileName.getText(), currentTag);
 			}
 		});
 		addBtn.setBounds(800, 75, 150, 30);
 		pane.add(addBtn);
 
+		enterSBtn = new JButton("Search");
+		enterSBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				enterSearch(fileName.getText());
+			}
+		});
+		enterSBtn.setBounds(800, 75, 150, 30);
+		pane.add(enterSBtn);
+		enterSBtn.hide();
+
 		editBtn = new JButton("Edit Plugin");
 		editBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!guiList.isSelectionEmpty()) {
-					editingPlugin = plugins.getElementAt(guiList.getSelectedIndex());
-					hideForEdit();
-					visName.setText(editingPlugin.getVisibleName());
-					fileName.setText(editingPlugin.getFilename());
-					tag.setSelectedItem(editingPlugin.getTag());
+					editPlugin(guiList.getSelectedIndex());
 				}
 			}
 		});
@@ -114,15 +118,7 @@ public class MainGUI extends JFrame {
 		saveBtn = new JButton("Save Edits");
 		saveBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				editingPlugin.setVisibleName(visName.getText());
-				editingPlugin.setFileName(fileName.getText());
-				editingPlugin.setTag((String) tag.getSelectedItem());
-				unhideForEdit();
-				editingPlugin = null;
-				visName.setText("");
-				fileName.setText("");
-				tag.setSelectedIndex(0);
-				currentTag = "Untagged";
+				saveEdits();
 			}
 		});
 
@@ -133,18 +129,31 @@ public class MainGUI extends JFrame {
 		cancelBtn = new JButton("Cancel");
 		cancelBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				unhideForEdit();
-				editingPlugin = null;
-				visName.setText("");
-				fileName.setText("");
-				tag.setSelectedIndex(0);
-				currentTag = "";
-
+				cancelEdit();
 			}
 		});
 		cancelBtn.setBounds(800, 125, 150, 30);
 		pane.add(cancelBtn);
 		cancelBtn.hide();
+
+		cancelSBtn = new JButton("Cancel Search");
+		cancelSBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cancelEdit();
+			}
+		});
+		cancelSBtn.setBounds(800, 175, 150, 30);
+		pane.add(cancelSBtn);
+		cancelSBtn.hide();
+
+		searchBtn = new JButton("Search For Plugin");
+		searchBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				showSearch();
+			}
+		});
+		searchBtn.setBounds(800, 175, 150, 30);
+		pane.add(searchBtn);
 
 		deleteBtn = new JButton("Delete Plugin");
 		deleteBtn.addActionListener(new ActionListener() {
@@ -154,7 +163,7 @@ public class MainGUI extends JFrame {
 				}
 			}
 		});
-		deleteBtn.setBounds(800, 175, 150, 30);
+		deleteBtn.setBounds(800, 225, 150, 30);
 		pane.add(deleteBtn);
 
 		exitBtn = new JButton("Exit");
@@ -163,15 +172,14 @@ public class MainGUI extends JFrame {
 				System.exit(ABORT);
 			}
 		});
-		exitBtn.setBounds(800, 225, 150, 30);
+		exitBtn.setBounds(800, 275, 150, 30);
 		pane.add(exitBtn);
-
 
 		guiList = new JList<DatabasePlugin>();
 		plugins = new DefaultListModel<DatabasePlugin>();
 		guiList.setModel(plugins);
 		guiList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-		JScrollPane scrollPane = new JScrollPane(guiList);
+		scrollPane = new JScrollPane(guiList);
 		scrollPane.setBounds(50, 75, 720, 350);
 
 		pane.add(scrollPane);
@@ -187,8 +195,26 @@ public class MainGUI extends JFrame {
 	}
 
 	public void addPlugin(String visibleName, String fileName, String tag) {
-		DatabasePlugin temp = new DatabasePlugin(visibleName, fileName, tag);
-		plugins.addElement(temp);
+		if (!this.visName.getText().equals("") && !this.fileName.getText().equals("")) {
+			boolean dupe = false;
+			for (int i = 0; i < plugins.getSize(); i++) {
+				DatabasePlugin p = plugins.getElementAt(i);
+				if (p.getFilename().equals(fileName)) {
+					dupe = true;
+					p.setVisibleName(visibleName);
+					p.setTag(tag);
+					guiList.updateUI();
+				}
+			}
+			if (!dupe) {
+				DatabasePlugin temp = new DatabasePlugin(visibleName, fileName, tag);
+				plugins.addElement(temp);
+			}
+			this.visName.setText("");
+			this.fileName.setText("");
+			this.tag.setSelectedIndex(0);
+			currentTag = "Untagged";
+		}
 	}
 
 	public void deletePlugin(int index) {
@@ -199,18 +225,111 @@ public class MainGUI extends JFrame {
 		addBtn.hide();
 		editBtn.hide();
 		deleteBtn.hide();
+		searchBtn.hide();
 		exitBtn.hide();
 		saveBtn.show();
 		cancelBtn.show();
+		cancelSBtn.hide();
+		enterSBtn.hide();
+
 	}
 
 	public void unhideForEdit() {
 		addBtn.show();
 		editBtn.show();
 		deleteBtn.show();
+		searchBtn.show();
 		exitBtn.show();
 		saveBtn.hide();
 		cancelBtn.hide();
+		cancelSBtn.show();
+		enterSBtn.show();
+	}
+
+	public void editPlugin(int elementIndex) {
+		editingPlugin = guiList.getModel().getElementAt(elementIndex);
+		unhideForSearch();
+		hideForEdit();
+		guiList.setEnabled(false);
+		fileName.setEditable(false);
+		visName.setText(editingPlugin.getVisibleName());
+		fileName.setText(editingPlugin.getFilename());
+		tag.setSelectedItem(editingPlugin.getTag());
+	}
+
+	public void cancelEdit() {
+		unhideForEdit();
+		unhideForSearch();
+		guiList.setEnabled(true);
+		fileName.setEditable(true);
+		editingPlugin = null;
+		visName.setText("");
+		fileName.setText("");
+		tag.setSelectedIndex(0);
+		currentTag = "";
+		guiList.setModel(plugins);
+
+	}
+
+	public void saveEdits() {
+		editingPlugin.setVisibleName(visName.getText());
+		editingPlugin.setFileName(fileName.getText());
+		editingPlugin.setTag((String) tag.getSelectedItem());
+		unhideForEdit();
+		unhideForSearch();
+		guiList.setEnabled(true);
+		fileName.setEditable(true);
+		editingPlugin = null;
+		visName.setText("");
+		fileName.setText("");
+		tag.setSelectedIndex(0);
+		currentTag = "Untagged";
+		guiList.setModel(plugins);
+
+	}
+
+	public void hideForSearch() {
+		addBtn.hide();
+		searchBtn.hide();
+		cancelSBtn.show();
+		enterSBtn.show();
+		visName.hide();
+		tag.hide();
+		visLbl.hide();
+		tagLbl.hide();
+	}
+
+	public void unhideForSearch() {
+		addBtn.show();
+		searchBtn.show();
+		cancelSBtn.hide();
+		enterSBtn.hide();
+		visName.show();
+		tag.show();
+		visLbl.show();
+		tagLbl.show();
+	}
+
+	public void showSearch() {
+		hideForSearch();
+	}
+
+	public void enterSearch(String search) {
+		DefaultListModel results = new DefaultListModel<DatabasePlugin>();
+		guiList.setModel(results);
+
+		for (int i = 0; i < plugins.getSize(); i++) {
+			DatabasePlugin p = plugins.getElementAt(i);
+			if (p.getFilename().contains(search)) {
+				results.addElement(p);
+			}
+		}		
+	}
+
+	public void cancelSearch() {
+		unhideForSearch();
+		fileName.setText("");
+		guiList.setModel(plugins);
 	}
 
 }
