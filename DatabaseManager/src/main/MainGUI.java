@@ -8,6 +8,18 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
+
+import com.google.gson.Gson;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.ListCellRenderer;
@@ -40,9 +52,11 @@ public class MainGUI extends JFrame {
 	private JButton exitBtn;
 	private JList<DatabasePlugin> guiList;
 	private JScrollPane scrollPane;
-	private DefaultListModel<DatabasePlugin> plugins;
+	public DefaultListModel<DatabasePlugin> plugins;
 	private String currentTag = "Untagged";
 	private DatabasePlugin editingPlugin = null;
+	private Gson gson = new Gson();
+
 
 	public MainGUI() {
 
@@ -169,6 +183,15 @@ public class MainGUI extends JFrame {
 		exitBtn = new JButton("Exit");
 		exitBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				DatabasePlugin[] save = new DatabasePlugin[plugins.getSize()];
+				for(int i = 0; i < plugins.getSize(); i ++) {
+					save[i]=plugins.getElementAt(i);
+				}
+				try (FileWriter writer = new FileWriter(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){
+					gson.toJson(save, writer);
+				} catch (Exception e1) {
+					e1.printStackTrace();
+				}
 				System.exit(ABORT);
 			}
 		});
@@ -188,9 +211,21 @@ public class MainGUI extends JFrame {
 
 	}
 
+	
+	// Main Functions
 	public void loadPlugins() {
-		plugins = new DefaultListModel<DatabasePlugin>();
-		// add actual file later on
+		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
+			DatabasePlugin[] in = gson.fromJson(reader, DatabasePlugin[].class);
+			plugins = new DefaultListModel<DatabasePlugin>();
+			for (int i = 0; i < in.length; i ++) {
+				plugins.addElement(in[i]);
+			}
+		} catch (Exception e1) {
+			e1.printStackTrace();
+			File directory = new File(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject");
+			boolean directoryCreated = directory.mkdir();
+			plugins = new DefaultListModel<DatabasePlugin>();
+		}
 		guiList.setModel(plugins);
 	}
 

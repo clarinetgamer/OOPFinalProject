@@ -1,11 +1,12 @@
 package main;
 
-import java.io.Serializable;
 
-public class DatabasePlugin implements Serializable {
-	private String visibleName; 
-	private String fileName;
-	private String tag;
+public class DatabasePlugin {
+	public String visibleName; 
+	public String fileName;
+	public String tag;
+	
+	public DatabasePlugin() {}//required for json writing
 	
 	public DatabasePlugin(String visibleName, String fileName, String tag) {
 		this.visibleName = visibleName; 
