@@ -107,16 +107,6 @@ public class FileIO {
 	
 	
 	
-	//for scanning
-	public static void refreshPluginList() {
-		importStored();
-		checkDirectories();
-		try {
-			exportStored();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
 	
 	public static String getVisibleName(String pluginPath, int fileType) {
 		
