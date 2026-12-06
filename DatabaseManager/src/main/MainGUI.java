@@ -69,8 +69,8 @@ public class MainGUI extends JFrame {
 	private Gson gson = new Gson();
 	
 	//Same array from other program
-	private String[] tagOptions = { "Untagged","MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb", "Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Utility", "Other"};
-
+	public static String[] tagOptions = { "Untagged", "MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb",
+			"Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Amps/Pedals", "Utility", "Other" };
 
 	public MainGUI() {
 

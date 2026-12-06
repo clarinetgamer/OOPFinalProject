@@ -8,7 +8,7 @@ public class PluginManager {
 	public static HashMap<String, DatabasePlugin> database;
 
 	public static String[] tagOptions = { "Untagged", "MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb",
-			"Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Utility", "Other" };
+			"Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Amps/Pedals", "Utility", "Other" };
 
 	public static ArrayList<AudioPlugin> getUntaggedPlugins() {
 		ArrayList<AudioPlugin> temp = new ArrayList<>();

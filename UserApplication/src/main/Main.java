@@ -8,9 +8,6 @@ public class Main {
 	public static void main(String[] args) throws IOException, FileNotFoundException {
 		
 		FileIO.importStored();
-//		for(AudioPlugin p: PluginManager.plugins.values()) {
-//			System.out.println(p.getVisibleName());
-//		}
 		FileIO.readFromDatabaseJSON();
 		FileIO.checkDirectories();
 		
@@ -28,7 +25,7 @@ public class Main {
 		));
 
 		
-		SwingUtilities.invokeLater(() -> new mainGUI());
+		SwingUtilities.invokeLater(() -> new MainGUI());
 		
 
 		

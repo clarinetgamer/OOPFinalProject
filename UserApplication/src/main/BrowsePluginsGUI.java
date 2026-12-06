@@ -1,0 +1,131 @@
+package main;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.WindowEvent;
+import java.util.ArrayList;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.DocumentEvent;
+
+public class BrowsePluginsGUI extends JFrame {
+	private JList<AudioPlugin> pluginList;
+	private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
+	
+	private JPanel panel;
+	private JScrollPane scrollPane;
+	
+	private JLabel visNameLbl;
+	private JLabel comLbl;
+	private JLabel tagLbl;
+	private JLabel tagSidebarLbl;
+	private JLabel compatibleLbl;
+	
+	private JComboBox tagBox;
+	private JComboBox compatibleBox;
+	
+	private JButton editBtn;
+	private JButton cancelBtn;
+
+	public BrowsePluginsGUI(JFrame parentFrame) {
+		
+		panel = new JPanel();
+		panel.setLayout(null);
+		setResizable(false);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(200, 200, 970, 480);
+		setTitle("Browse Plugins");
+		setContentPane(panel);
+
+		pluginList = new JList<>(listModel);
+		pluginList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+		pluginList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+		scrollPane = new JScrollPane();
+		scrollPane.setViewportView(pluginList);
+		scrollPane.setBounds(50, 50, 720, 375);
+		panel.add(scrollPane);
+
+		visNameLbl = new JLabel("Name");
+		visNameLbl.setBounds(50, 20, 265, 30);
+		panel.add(visNameLbl);
+
+		tagLbl = new JLabel("Tag");
+		tagLbl.setBounds(350, 20, 265, 30);
+		panel.add(tagLbl);
+
+		comLbl = new JLabel("Comments");
+		comLbl.setBounds(500, 20, 265, 30);
+		panel.add(comLbl);
+
+		compatibleLbl = new JLabel("Compatable With", SwingConstants.CENTER);
+		compatibleLbl.setBounds(790, 50, 170, 30);
+		panel.add(compatibleLbl);
+
+		compatibleBox = new JComboBox();
+		compatibleBox.addItem("Show All");
+		compatibleBox.addItem("Ableton");
+		compatibleBox.addItem("Logic");
+		compatibleBox.addItem("ProTools");
+		compatibleBox.addActionListener(e -> displayPlugins());
+		compatibleBox.setBounds(790, 75, 170, 30);
+		panel.add(compatibleBox);
+
+		tagSidebarLbl = new JLabel("Tag", SwingConstants.CENTER);
+		tagSidebarLbl.setBounds(790, 100, 170, 30);
+		panel.add(tagSidebarLbl);
+
+		tagBox = new JComboBox();
+		tagBox.addItem("Show All");
+		for (String s : PluginManager.tagOptions) {
+			tagBox.addItem(s);
+		}
+		tagBox.addActionListener(e -> displayPlugins());
+		tagBox.setBounds(790, 125, 170, 30);
+		panel.add(tagBox);
+
+		editBtn = new JButton("Edit Plugin");
+		editBtn.setBounds(790, 175, 170, 30);
+		editBtn.addActionListener(e -> editPlugin());
+		panel.add(editBtn);
+
+		cancelBtn = new JButton("Back To Menu");
+		cancelBtn.setBounds(790, 225, 170, 30);
+		cancelBtn.addActionListener(e -> {
+			parentFrame.setBounds(getBounds());
+			parentFrame.show();
+			tagBox.setSelectedIndex(0);
+			compatibleBox.setSelectedIndex(0);
+			hide();
+			}); 
+		panel.add(cancelBtn);
+
+		displayPlugins();
+		hide();
+
+	}
+
+	private void editPlugin() {
+		AudioPlugin current = pluginList.getSelectedValue();
+		if (current == null) {
+			return;
+		}
+		new EditPluginGUI(this, current);
+	}
+
+	private void displayPlugins() {
+		String query = null;
+		String selectedTag = (String) tagBox.getSelectedItem();
+		String searchType = (String) compatibleBox.getSelectedItem();
+
+		listModel.clear();
+
+		for (AudioPlugin p : searchPlugin(query, selectedTag, searchType)) {
+			listModel.addElement(p);
+		}
+	}
+
+	private ArrayList<AudioPlugin> searchPlugin(String name, String tag, String searchType) {
+		return PluginManager.search(name, tag, searchType);
+	}
+
+}

@@ -1,0 +1,120 @@
+package main;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
+
+
+public class TagGUI extends JFrame {
+    private JList<AudioPlugin> pluginList;
+    private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<>();
+    
+    private JPanel panel;
+    private JScrollPane scrollPane;
+    
+	private JLabel visNameLbl;
+	private JLabel comLbl;
+	private JLabel tagLbl;
+    private JLabel modTagLbl;
+    
+    private JComboBox tagBox;
+    
+    private JButton editBtn;
+    private JButton cancelBtn;
+    
+
+    public TagGUI(JFrame parentFrame) {
+    	
+		panel = new JPanel();
+		panel.setLayout(null);
+		setResizable(false);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(200, 200, 970, 480);
+		setTitle("Tag Plugins");
+		setContentPane(panel);
+
+        pluginList = new JList<>(listModel);
+		pluginList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        pluginList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        scrollPane = new JScrollPane();
+        scrollPane.setViewportView(pluginList);
+		scrollPane.setBounds(50, 50, 720, 375);
+		panel.add(scrollPane);
+        
+        visNameLbl = new JLabel("Name");
+		visNameLbl.setBounds(50, 20, 265, 30);
+		panel.add(visNameLbl);
+
+		tagLbl = new JLabel("Tag");
+		tagLbl.setBounds(350, 20, 265, 30);
+		panel.add(tagLbl);
+
+		comLbl = new JLabel("Comments");
+		comLbl.setBounds(500, 20, 265, 30);
+		panel.add(comLbl);
+        
+        modTagLbl = new JLabel("New Tag:", SwingConstants.CENTER);
+        modTagLbl.setBounds(790, 50, 170, 30);
+        panel.add(modTagLbl);
+        
+        tagBox = new JComboBox(PluginManager.tagOptions);
+        tagBox.setBounds(790, 75, 170, 30);
+		panel.add(tagBox);
+        
+        editBtn = new JButton("Set Tag");
+        editBtn.setBounds(790, 125, 170, 30);
+        editBtn.addActionListener(e -> {
+        	tagPlugin();
+        	tagBox.setSelectedIndex(0);
+        	});
+        panel.add(editBtn);
+        
+        cancelBtn = new JButton("Back To Menu");
+		cancelBtn.setBounds(790, 175, 170, 30);
+		cancelBtn.addActionListener(e -> {
+			parentFrame.setBounds(getBounds());
+			parentFrame.show();
+			tagBox.setSelectedIndex(0);
+			hide();
+			}); 
+		panel.add(cancelBtn);
+       
+        //to initialize
+        displayPlugins();
+    	hide();
+
+    }
+    
+    private void tagPlugin() {
+        AudioPlugin current = pluginList.getSelectedValue();
+        if (current == null) {
+            return;
+        }
+        current.setTag((String)tagBox.getSelectedItem());
+        displayPlugins();
+    }
+
+
+    private void displayPlugins() {
+
+        //to prevent reloading everything on every typed letter
+        listModel.clear();
+        ArrayList<AudioPlugin> result = PluginManager.getUntaggedPlugins();
+        
+        for (AudioPlugin p : result) {
+        	listModel.addElement(p);
+        }
+    }
+
+    
+}
+
+
+
+
+
+
+

@@ -1,0 +1,179 @@
+package main;
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+import javax.swing.event.DocumentListener;
+import javax.swing.event.DocumentEvent;
+
+
+public class SearchPluginsGUI extends JFrame {
+
+    private JList<AudioPlugin> pluginList;
+    private DefaultListModel<AudioPlugin> listModel = new DefaultListModel<AudioPlugin>();
+    
+    private JPanel panel;
+	private JScrollPane scrollPane;
+	
+	private JLabel visNameLbl;
+	private JLabel comLbl;
+	private JLabel tagLbl;
+    private JLabel tagSidebarLbl;
+    private JLabel searchLbl;
+    private JLabel compatibleLbl;
+    
+    private JComboBox tagBox;
+    private JComboBox compatibleBox;
+    
+    private JButton editBtn;
+    private JButton cancelBtn;
+    
+    private JTextField searchText;
+
+
+    public SearchPluginsGUI(JFrame parentFrame) {
+
+    	panel = new JPanel();
+		panel.setLayout(null);
+		setResizable(false);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(200, 200, 970, 480);
+		setTitle("Search Plugins");
+		setContentPane(panel);
+		
+        pluginList = new JList<>(listModel);
+		pluginList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        pluginList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        scrollPane = new JScrollPane();
+        scrollPane.setViewportView(pluginList);
+		scrollPane.setBounds(50, 50, 720, 375);
+		panel.add(scrollPane);
+		
+		visNameLbl = new JLabel("Name");
+		visNameLbl.setBounds(50, 20, 265, 30);
+		panel.add(visNameLbl);
+
+		tagLbl = new JLabel("Tag");
+		tagLbl.setBounds(350, 20, 265, 30);
+		panel.add(tagLbl);
+
+		comLbl = new JLabel("Comments");
+		comLbl.setBounds(500, 20, 265, 30);
+		panel.add(comLbl);
+		
+		compatibleLbl = new JLabel("Compatable With", SwingConstants.CENTER);
+		compatibleLbl.setBounds(790, 50, 170, 30);
+		panel.add(compatibleLbl);
+
+		compatibleBox = new JComboBox();
+		compatibleBox.addItem("Show All");
+		compatibleBox.addItem("Ableton");
+		compatibleBox.addItem("Logic");
+		compatibleBox.addItem("ProTools");
+		compatibleBox.addActionListener(e -> displayPlugins());
+		compatibleBox.setBounds(790, 75, 170, 30);
+		panel.add(compatibleBox);
+
+		tagSidebarLbl = new JLabel("Tag", SwingConstants.CENTER);
+		tagSidebarLbl.setBounds(790, 100, 170, 30);
+		panel.add(tagSidebarLbl);
+
+		tagBox = new JComboBox();
+		tagBox.addItem("Show All");
+		for (String s : PluginManager.tagOptions) {
+			tagBox.addItem(s);
+		}
+		tagBox.addActionListener(e -> displayPlugins());
+		tagBox.setBounds(790, 125, 170, 30);
+		panel.add(tagBox);
+		
+        
+        searchLbl = new JLabel("Search By Name:", SwingConstants.CENTER);
+        searchLbl.setBounds(790, 150, 170, 30);
+        panel.add(searchLbl);
+
+        searchText = new JTextField();
+        searchText.setBounds(790, 175, 170, 30);
+        panel.add(searchText);
+        searchText.setColumns(10);
+        
+        editBtn = new JButton("Edit Plugin");
+        editBtn.setBounds(790, 225, 170, 30);
+        panel.add(editBtn);
+        editBtn.addActionListener(e -> editPlugin());
+        
+		cancelBtn = new JButton("Back To Menu");
+		cancelBtn.setBounds(790, 275, 170, 30);
+		cancelBtn.addActionListener(e -> {
+			parentFrame.setBounds(getBounds());
+			parentFrame.show();
+			tagBox.setSelectedIndex(0);
+			compatibleBox.setSelectedIndex(0);
+			searchText.setText("");
+			hide();
+			}); 
+		panel.add(cancelBtn);
+        
+        
+      
+        
+        tagBox.addActionListener(e -> displayPlugins());
+        compatibleBox.addActionListener(e -> displayPlugins());
+        // Re-filter for every typed letter
+        searchText.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) { 
+            	displayPlugins(); 
+            }
+            public void removeUpdate(DocumentEvent e) { 
+            	displayPlugins(); 
+            }
+            public void changedUpdate(DocumentEvent e) { 
+            	displayPlugins(); 
+            }
+        });
+        
+
+        //to initialize
+        displayPlugins();
+
+        setResizable(false);
+		setBounds(200, 200, 970, 480);
+        setTitle("Search Plugins");
+    	hide();
+
+    }
+
+    
+    private void editPlugin() {
+        AudioPlugin current = pluginList.getSelectedValue();
+        if (current == null) {
+            return;
+        }
+        new EditPluginGUI(this, current).setVisible(true);
+    }
+
+    
+    private void displayPlugins() {
+        String query = searchText.getText().trim().toLowerCase();
+        String selectedTag = (String) tagBox.getSelectedItem();
+        String searchType = (String) compatibleBox.getSelectedItem();
+
+        listModel.clear();
+
+        for (AudioPlugin p : searchPlugin(query, selectedTag, searchType)) {
+            listModel.addElement(p);
+        }
+    }
+
+    private ArrayList<AudioPlugin> searchPlugin(String name, String tag, String searchType) {
+        return PluginManager.search(name, tag, searchType);
+    }
+
+}
+
+
+
+
+
+
+
