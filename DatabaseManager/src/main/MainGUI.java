@@ -23,6 +23,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.ListCellRenderer;
+import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
@@ -33,14 +34,20 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
 public class MainGUI extends JFrame {
-
+	
+	//Java Swing Elements
 	private JPanel pane;
+	private JScrollPane scrollPane;
+
 	private JLabel visLbl;
 	private JLabel fileLbl;
 	private JLabel tagLbl;
+	
 	private JTextField visName;
 	private JTextField fileName;
+	
 	private JComboBox tag;
+	
 	private JButton addBtn;
 	private JButton editBtn;
 	private JButton saveBtn;
@@ -50,12 +57,19 @@ public class MainGUI extends JFrame {
 	private JButton searchBtn;
 	private JButton deleteBtn;
 	private JButton exitBtn;
+	
 	private JList<DatabasePlugin> guiList;
-	private JScrollPane scrollPane;
-	public DefaultListModel<DatabasePlugin> plugins;
+	private DefaultListModel<DatabasePlugin> plugins; 
+	
+	//Declare temp vars
 	private String currentTag = "Untagged";
 	private DatabasePlugin editingPlugin = null;
+	
+	//Needed for json conversion
 	private Gson gson = new Gson();
+	
+	//Same array from other program
+	private String[] tagOptions = { "Untagged","MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb", "Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Utility", "Other"};
 
 
 	public MainGUI() {
@@ -89,7 +103,6 @@ public class MainGUI extends JFrame {
 		tagLbl.setBounds(620, 10, 150, 20);
 		pane.add(tagLbl);
 
-		String[] tagOptions = { "Untagged", "Compressor", "EQ" };
 		tag = new JComboBox(tagOptions);
 		tag.setBounds(620, 31, 150, 30);
 		tag.addActionListener(new ActionListener() {
@@ -183,15 +196,7 @@ public class MainGUI extends JFrame {
 		exitBtn = new JButton("Exit");
 		exitBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				DatabasePlugin[] save = new DatabasePlugin[plugins.getSize()];
-				for(int i = 0; i < plugins.getSize(); i ++) {
-					save[i]=plugins.getElementAt(i);
-				}
-				try (FileWriter writer = new FileWriter(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){
-					gson.toJson(save, writer);
-				} catch (Exception e1) {
-					e1.printStackTrace();
-				}
+				exportPlugins();
 				System.exit(ABORT);
 			}
 		});
@@ -201,6 +206,7 @@ public class MainGUI extends JFrame {
 		guiList = new JList<DatabasePlugin>();
 		plugins = new DefaultListModel<DatabasePlugin>();
 		guiList.setModel(plugins);
+		guiList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		guiList.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
 		scrollPane = new JScrollPane(guiList);
 		scrollPane.setBounds(50, 75, 720, 350);
@@ -212,7 +218,7 @@ public class MainGUI extends JFrame {
 	}
 
 	
-	// Main Functions
+	// IO Functions
 	public void loadPlugins() {
 		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
 			DatabasePlugin[] in = gson.fromJson(reader, DatabasePlugin[].class);
@@ -228,7 +234,20 @@ public class MainGUI extends JFrame {
 		}
 		guiList.setModel(plugins);
 	}
-
+	
+	public void exportPlugins() {
+		DatabasePlugin[] save = new DatabasePlugin[plugins.getSize()];
+		for(int i = 0; i < plugins.getSize(); i ++) {
+			save[i]=plugins.getElementAt(i);
+		}
+		try (FileWriter writer = new FileWriter(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){
+			gson.toJson(save, writer);
+		} catch (Exception e1) {
+			e1.printStackTrace();
+		}
+	}
+	
+	//Button Functions
 	public void addPlugin(String visibleName, String fileName, String tag) {
 		if (!this.visName.getText().equals("") && !this.fileName.getText().equals("")) {
 			boolean dupe = false;
@@ -254,31 +273,6 @@ public class MainGUI extends JFrame {
 
 	public void deletePlugin(int index) {
 		plugins.removeElementAt(index);
-	}
-
-	public void hideForEdit() {
-		addBtn.hide();
-		editBtn.hide();
-		deleteBtn.hide();
-		searchBtn.hide();
-		exitBtn.hide();
-		saveBtn.show();
-		cancelBtn.show();
-		cancelSBtn.hide();
-		enterSBtn.hide();
-
-	}
-
-	public void unhideForEdit() {
-		addBtn.show();
-		editBtn.show();
-		deleteBtn.show();
-		searchBtn.show();
-		exitBtn.show();
-		saveBtn.hide();
-		cancelBtn.hide();
-		cancelSBtn.show();
-		enterSBtn.show();
 	}
 
 	public void editPlugin(int elementIndex) {
@@ -323,6 +317,50 @@ public class MainGUI extends JFrame {
 
 	}
 
+	public void enterSearch(String search) {
+		DefaultListModel results = new DefaultListModel<DatabasePlugin>();
+		guiList.setModel(results);
+
+		for (int i = 0; i < plugins.getSize(); i++) {
+			DatabasePlugin p = plugins.getElementAt(i);
+			if (p.getFilename().toLowerCase().contains(search.toLowerCase())) {
+				results.addElement(p);
+			}
+		}		
+	}
+
+	public void cancelSearch() {
+		unhideForSearch();
+		fileName.setText("");
+		guiList.setModel(plugins);
+	}
+	
+	//visibility functions
+	public void hideForEdit() {
+		addBtn.hide();
+		editBtn.hide();
+		deleteBtn.hide();
+		searchBtn.hide();
+		exitBtn.hide();
+		saveBtn.show();
+		cancelBtn.show();
+		cancelSBtn.hide();
+		enterSBtn.hide();
+
+	}
+
+	public void unhideForEdit() {
+		addBtn.show();
+		editBtn.show();
+		deleteBtn.show();
+		searchBtn.show();
+		exitBtn.show();
+		saveBtn.hide();
+		cancelBtn.hide();
+		cancelSBtn.show();
+		enterSBtn.show();
+	}
+	
 	public void hideForSearch() {
 		addBtn.hide();
 		searchBtn.hide();
@@ -347,24 +385,7 @@ public class MainGUI extends JFrame {
 
 	public void showSearch() {
 		hideForSearch();
-	}
-
-	public void enterSearch(String search) {
-		DefaultListModel results = new DefaultListModel<DatabasePlugin>();
-		guiList.setModel(results);
-
-		for (int i = 0; i < plugins.getSize(); i++) {
-			DatabasePlugin p = plugins.getElementAt(i);
-			if (p.getFilename().contains(search)) {
-				results.addElement(p);
-			}
-		}		
-	}
-
-	public void cancelSearch() {
-		unhideForSearch();
 		fileName.setText("");
-		guiList.setModel(plugins);
 	}
 
 }

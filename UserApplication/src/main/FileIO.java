@@ -77,6 +77,13 @@ public class FileIO {
 				existing.aax = true;
 			}
 			
+			if(database != null) {
+				if(database.get(filename) != null) {
+					existing.setVisibleName(database.get(filename).getVisibleName());
+					existing.setTag(database.get(filename).getTag());
+				}
+			}
+			
 			//set fallback for when visible name is null
 			String stored = existing.getVisibleName();
 			if (stored == null || stored.isEmpty() || stored.equals(filename)) {
@@ -85,6 +92,7 @@ public class FileIO {
 					existing.setVisibleName(repaired);
 				}
 			}
+
 		} else { // if it hasn't been added add it
 			String visibleName = getVisibleName(filePath, folderType);
 			AudioPlugin temp = new AudioPlugin(filename, visibleName != null ? visibleName : filename);
