@@ -1,6 +1,8 @@
 package main;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 
@@ -12,7 +14,7 @@ public class tagGUI extends JFrame {
     private JButton editButton;
     private JScrollPane scrollPane;
     private JLabel tagLabel;
-    private JTextField tagText;
+    private JComboBox tag;
     private JButton cancelButton;
     
 
@@ -23,6 +25,8 @@ public class tagGUI extends JFrame {
         
 
         pluginList = new JList<>(listModel);
+        pluginList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
         scrollPane.setViewportView(pluginList);
         
         //overriding the display to render only the plugin name and tag 
@@ -39,14 +43,14 @@ public class tagGUI extends JFrame {
         getContentPane().add(panel, BorderLayout.NORTH);
         
         
-        tagLabel = new JLabel("Untagged Plugins");
+        tagLabel = new JLabel("New Tag");
         panel.add(tagLabel);
         
   
         
-        tagText = new JTextField("untagged");
-        panel.add(tagText);
-        tagText.setColumns(10);
+        tag = new JComboBox(PluginManager.tagOptions);
+		tag.setBounds(620, 31, 150, 30);
+		panel.add(tag);
         
         editButton = new JButton("Set Tag");
         panel.add(editButton);
@@ -54,7 +58,7 @@ public class tagGUI extends JFrame {
         cancelButton = new JButton("Cancel");
         panel.add(cancelButton);
         cancelButton.addActionListener(e->{
-        	setVisible(false);
+        	hide();
         });
         
         
@@ -68,8 +72,10 @@ public class tagGUI extends JFrame {
         displayPlugins();
 
         setResizable(false);
-		setBounds(200, 200, 1000, 500);
-        setVisible(true);
+		setBounds(200, 200, 970, 480);
+        setTitle("Tag Plugins");
+    	hide();
+
     }
     
     private void tagPlugin() {
@@ -77,7 +83,7 @@ public class tagGUI extends JFrame {
         if (current == null) {
             return;
         }
-        current.setTag(tagText.getText());
+        current.setTag((String)tag.getSelectedItem());
         displayPlugins();
     }
 

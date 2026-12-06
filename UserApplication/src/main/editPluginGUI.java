@@ -7,9 +7,13 @@ import java.awt.Window;
 public class editPluginGUI extends JDialog {
 	private AudioPlugin plugin;
 	private JTextField nameText;
-	private JTextField tagText;
+	private JTextField fileNameText;
+	private JTextField commentText;
+	private JComboBox tag;
 	private JLabel tagLabel;
 	private JLabel nameLabel;
+	private JLabel fileNameLabel;
+	private JLabel commentLabel;
 	private JPanel panel;
 	private JButton submitButton; 
 	
@@ -32,22 +36,37 @@ public class editPluginGUI extends JDialog {
 		panel.add(nameText);
 		nameText.setColumns(10);
 		
+		fileNameLabel = new JLabel("File Name:");
+		panel.add(fileNameLabel);
+		
+		fileNameText = new JTextField(plugin.getFileName());
+		fileNameText.setEditable(false);
+		panel.add(fileNameText);
+		
 		tagLabel = new JLabel("Enter Tag:");
 		panel.add(tagLabel);
 		
-		tagText = new JTextField(plugin.getTag());
-		panel.add(tagText);
-		tagText.setColumns(10);
+		tag = new JComboBox(PluginManager.tagOptions);
+		tag.setBounds(620, 31, 150, 30);
+		panel.add(tag);
+		
+		commentLabel = new JLabel("Enter Comment:");
+		panel.add(commentLabel);
+		
+		commentText = new JTextField(plugin.getComments());
+		panel.add(commentText);
+		commentText.setColumns(10);
 		
 		submitButton = new JButton("Submit");
 		panel.add(submitButton);
 		submitButton.addActionListener(e -> edit(plugin));
 		setResizable(false);
-		setBounds(200, 200, 400, 200);
+		setBounds(200, 200, 970, 480);
+		setTitle("Edit Plugin");
 	}
 	
 	private void edit(AudioPlugin plugin) {
-		PluginManager.editPlugin(nameText.getText().trim(), tagText.getText().trim(), plugin);
+		PluginManager.editPlugin(nameText.getText().trim(), (String) tag.getSelectedItem(),commentText.getText().trim(), plugin);
         setVisible(false);
 	}
 	

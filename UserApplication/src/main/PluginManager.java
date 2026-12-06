@@ -7,126 +7,64 @@ public class PluginManager {
 	public static HashMap<String, AudioPlugin> plugins;
 	public static HashMap<String, DatabasePlugin> database;
 
-	
-	public static ArrayList<AudioPlugin> getAllPlugins(){
-		ArrayList<AudioPlugin> temp = new ArrayList<AudioPlugin>();
-		for(AudioPlugin p: plugins.values()) {
+	public static String[] tagOptions = { "Untagged", "MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb",
+			"Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Utility", "Other" };
+
+	public static ArrayList<AudioPlugin> getUntaggedPlugins() {
+		ArrayList<AudioPlugin> temp = new ArrayList<>();
+		for (AudioPlugin p : plugins.values()) {
+			if (p.getTag().equals("Untagged")) {
 				temp.add(p);
+			}
 		}
 		return temp;
 	}
 
-	
-	public static ArrayList<AudioPlugin> getUntaggedPlugins() {
-		ArrayList<AudioPlugin> temp = new ArrayList<>();
-	    for (AudioPlugin p : plugins.values()) {
-	        if (p.getTag().equals("untagged")) {
-	            temp.add(p);
-	        }
-	    }
-	    return temp;
-	}
-	
-	
-
-	
-	//this section is very repetitive so some better search method seems better.
-	// in order to be able to simultaneously search by name, tag, and compatibility it checks all of them in one function.
-	public static ArrayList<AudioPlugin> searchAbleton(String name, String tag) {
-		ArrayList<AudioPlugin> result = new ArrayList<>();
-	    for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
-	            continue;
-	        }
-	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
-	            continue;
-	        }
-	        if (!p.au && !p.vst) {
-	            continue;
-	        }
-	        result.add(p);
-	    }
-	    return result;
-	}
-	
-	public static ArrayList<AudioPlugin> searchLogic(String name, String tag) {
-		ArrayList<AudioPlugin> result = new ArrayList<>();
-	    for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
-	            continue;
-	        }
-	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
-	            continue;
-	        }
-	        if (!p.au) {
-	            continue;
-	        }
-	        result.add(p);
-	    }
-	    return result;
-	}
 	public static ArrayList<AudioPlugin> search(String name, String tag, String searchType) {
-	    if (searchType.equals("Ableton Compatible")) {
-	        return searchAbleton(name, tag);
-	    } else if (searchType.equals("Logic Compatible")) {
-	        return searchLogic(name, tag);
-	    } else if (searchType.equals("ProTools Compatible")) {
-	        return searchProTools(name, tag);
-	    } else {
-	        return search(name, tag);
-	    }
-	}
-	
-	public static ArrayList<AudioPlugin> searchProTools(String name, String tag) {
 		ArrayList<AudioPlugin> result = new ArrayList<>();
-	    for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
-	            continue;
-	        }
-	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
-	            continue;
-	        }
-	        if (!p.aax) {
-	            continue;
-	        }
-	        result.add(p);
-	    }
-	    return result;
-	}
-	public static ArrayList<AudioPlugin> search(String name, String tag) {
-		ArrayList<AudioPlugin> result = new ArrayList<>();
-		for (AudioPlugin p : plugins.values()) {
-	        if (name!=null&&!p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
-	            continue;
-	        }
-	        if (tag!=null&&!"all".equals(tag) && !tag.equals(p.getTag())) {
-	            continue;
-	        }
+		if (!searchType.equals("Show All")) {
+			for (AudioPlugin p : plugins.values()) {
+				if (name!=null && !p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
+					continue;
+				}
+				if (tag != null && !"Show All".equals(tag) && !tag.equals(p.getTag())) {
+					continue;
+				}
+				if (searchType.equals("Ableton")) {
+					if (!p.au && !p.vst) {
+						continue;
+					}
+				} else if (searchType.equals("Logic")) {
+					if (!p.au) {
+						continue;
+					}
 
-	        result.add(p);
-	    }
-	    return result;
-	}
-	
+				} else if (searchType.equals("ProTools")) {
+					if (!p.aax) {
+						continue;
+					}
+				}
+				result.add(p);
+			}
+		} else {
+			for (AudioPlugin p : plugins.values()) {
+				if (name != null && !p.getVisibleName().toLowerCase().contains(name.toLowerCase())) {
+					continue;
+				}
+				if (tag != null && !"Show All".equals(tag) && !tag.equals(p.getTag())) {
+					continue;
+				}
 
-	
-	public static ArrayList<String> getDistinctTags() {
-		ArrayList<String> tags = new ArrayList<>();
-	    for (AudioPlugin p : plugins.values()) {
-	        String tag = p.getTag();
-	        if (tag != null && !tags.contains(tag)) {
-	            tags.add(tag);
-	        }
-	    }
-	    return tags;
+				result.add(p);
+			}
+		}
+		return result;
 	}
 
-	    
-
-	
-	public static void editPlugin(String visibleName, String tag, AudioPlugin plugin) {
+	public static void editPlugin(String visibleName, String tag, String comments, AudioPlugin plugin) {
 		plugin.setVisibleName(visibleName);
 		plugin.setTag(tag);
-		
+		plugin.setComments(comments);
+
 	}
 }

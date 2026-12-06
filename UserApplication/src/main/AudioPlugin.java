@@ -17,7 +17,7 @@ public class AudioPlugin implements Serializable {
 		this.vst = false;
 		this.au = false;
 		this.aax = false;
-		this.tag = "untagged";
+		this.tag = "Untagged";
 		this.comments = "";
 	}
 	public String getVisibleName() {
@@ -44,8 +44,20 @@ public class AudioPlugin implements Serializable {
 	
 	@Override
 	public String toString() {
-		return "AudioPlugin [visiblename=" + visibleName + ", filename=" + fileName + ", vst=" + vst + ", au=" + au
-				+ ", aax=" + aax + ", tag=" + tag + ", comments=" + comments + "]";
+		String name;
+		String com;
+		if(visibleName.length()< 40) {
+			name = visibleName;
+		} else {
+			name = visibleName.substring(0, 37)+"...";
+		}
+		if(comments.length()< 40) {
+			com = comments;
+		} else {
+			com = comments.substring(0, 31)+"...";
+		}
+		
+		return String.format("%-40s %-20s %-34s", name, "|  "+tag, "|  "+com);
 	}
 	
 	
