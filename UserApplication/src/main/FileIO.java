@@ -78,7 +78,7 @@ public class FileIO {
 			}
 			
 			if(database != null) {
-				if(database.get(filename) != null) {
+				if(database.get(filename) != null & existing.getTag().equals("Untagged")) {
 					existing.setVisibleName(database.get(filename).getVisibleName());
 					existing.setTag(database.get(filename).getTag());
 				}

@@ -2,9 +2,9 @@ package main;
 
 
 public class DatabasePlugin {
-	public String visibleName; 
-	public String fileName;
-	public String tag;
+	private String visibleName; 
+	private String fileName;
+	private String tag;
 	
 	public DatabasePlugin() {}//required for json writing
 	

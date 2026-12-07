@@ -145,7 +145,7 @@ public class MainGUI extends JFrame {
 		saveBtn = new JButton("Save Edits");
 		saveBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				saveEdits();
+				saveEdits(visName.getText(),fileName.getText(),(String) tag.getSelectedItem());
 			}
 		});
 
@@ -214,6 +214,7 @@ public class MainGUI extends JFrame {
 		pane.add(scrollPane);
 
 		loadPlugins();
+		show();
 
 	}
 
@@ -262,13 +263,18 @@ public class MainGUI extends JFrame {
 			}
 			if (!dupe) {
 				DatabasePlugin temp = new DatabasePlugin(visibleName, fileName, tag);
-				plugins.addElement(temp);
+				addPluginToList(temp);
 			}
 			this.visName.setText("");
 			this.fileName.setText("");
 			this.tag.setSelectedIndex(0);
 			currentTag = "Untagged";
 		}
+	}
+	
+	public void addPluginToList(DatabasePlugin p) {
+		plugins.addElement(p);
+
 	}
 
 	public void deletePlugin(int index) {
@@ -277,7 +283,6 @@ public class MainGUI extends JFrame {
 
 	public void editPlugin(int elementIndex) {
 		editingPlugin = guiList.getModel().getElementAt(elementIndex);
-		unhideForSearch();
 		hideForEdit();
 		guiList.setEnabled(false);
 		fileName.setEditable(false);
@@ -288,7 +293,6 @@ public class MainGUI extends JFrame {
 
 	public void cancelEdit() {
 		unhideForEdit();
-		unhideForSearch();
 		guiList.setEnabled(true);
 		fileName.setEditable(true);
 		editingPlugin = null;
@@ -300,18 +304,17 @@ public class MainGUI extends JFrame {
 
 	}
 
-	public void saveEdits() {
-		editingPlugin.setVisibleName(visName.getText());
-		editingPlugin.setFileName(fileName.getText());
-		editingPlugin.setTag((String) tag.getSelectedItem());
+	public void saveEdits(String name, String fname, String tag) {
+		editingPlugin.setVisibleName(name);
+		editingPlugin.setFileName(fname);
+		editingPlugin.setTag(tag);
 		unhideForEdit();
-		unhideForSearch();
 		guiList.setEnabled(true);
 		fileName.setEditable(true);
 		editingPlugin = null;
 		visName.setText("");
 		fileName.setText("");
-		tag.setSelectedIndex(0);
+		this.tag.setSelectedIndex(0);
 		currentTag = "Untagged";
 		guiList.setModel(plugins);
 
@@ -319,14 +322,13 @@ public class MainGUI extends JFrame {
 
 	public void enterSearch(String search) {
 		DefaultListModel results = new DefaultListModel<DatabasePlugin>();
-		guiList.setModel(results);
-
 		for (int i = 0; i < plugins.getSize(); i++) {
 			DatabasePlugin p = plugins.getElementAt(i);
 			if (p.getFilename().toLowerCase().contains(search.toLowerCase())) {
 				results.addElement(p);
 			}
-		}		
+		}
+		guiList.setModel(results);	
 	}
 
 	public void cancelSearch() {
@@ -337,6 +339,7 @@ public class MainGUI extends JFrame {
 	
 	//visibility functions
 	public void hideForEdit() {
+		unhideForSearch();
 		addBtn.hide();
 		editBtn.hide();
 		deleteBtn.hide();
@@ -359,6 +362,7 @@ public class MainGUI extends JFrame {
 		cancelBtn.hide();
 		cancelSBtn.show();
 		enterSBtn.show();
+		unhideForSearch();
 	}
 	
 	public void hideForSearch() {

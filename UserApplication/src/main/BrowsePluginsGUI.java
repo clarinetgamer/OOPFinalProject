@@ -66,7 +66,6 @@ public class BrowsePluginsGUI extends JFrame {
 		compatibleBox.addItem("Ableton");
 		compatibleBox.addItem("Logic");
 		compatibleBox.addItem("ProTools");
-		compatibleBox.addActionListener(e -> displayPlugins());
 		compatibleBox.setBounds(790, 75, 170, 30);
 		panel.add(compatibleBox);
 
@@ -79,7 +78,6 @@ public class BrowsePluginsGUI extends JFrame {
 		for (String s : PluginManager.tagOptions) {
 			tagBox.addItem(s);
 		}
-		tagBox.addActionListener(e -> displayPlugins());
 		tagBox.setBounds(790, 125, 170, 30);
 		panel.add(tagBox);
 
@@ -98,8 +96,8 @@ public class BrowsePluginsGUI extends JFrame {
 			hide();
 			}); 
 		panel.add(cancelBtn);
-
-		displayPlugins();
+		searchFieldUpdate();
+		displayPlugins(PluginManager.search(null, (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem()));
 		hide();
 
 	}
@@ -112,20 +110,19 @@ public class BrowsePluginsGUI extends JFrame {
 		new EditPluginGUI(this, current);
 	}
 
-	private void displayPlugins() {
-		String query = null;
-		String selectedTag = (String) tagBox.getSelectedItem();
-		String searchType = (String) compatibleBox.getSelectedItem();
+	private void displayPlugins(ArrayList<AudioPlugin> results) {
+
 
 		listModel.clear();
 
-		for (AudioPlugin p : searchPlugin(query, selectedTag, searchType)) {
+		for (AudioPlugin p : results) {
 			listModel.addElement(p);
 		}
 	}
 
-	private ArrayList<AudioPlugin> searchPlugin(String name, String tag, String searchType) {
-		return PluginManager.search(name, tag, searchType);
+	private void searchFieldUpdate() {
+		tagBox.addActionListener(e -> displayPlugins(PluginManager.search(null, (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())));
+		compatibleBox.addActionListener(e -> displayPlugins(PluginManager.search(null, (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())));
 	}
 
 }

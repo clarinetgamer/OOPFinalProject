@@ -37,18 +37,14 @@ public class MainGUI extends JFrame{
 		browseBtn = new JButton("Browse Plugins");
 		browseBtn.setBounds(385, 160, 200, 30);
 		browseBtn.addActionListener(e->{
-			browseFrame.setBounds(getBounds());
-			browseFrame.show();
-			hide();
+			clickBrowse();
 		});
 		panel.add(browseBtn);
 		
 		searchBtn = new JButton("Search Plugins");
 		searchBtn.setBounds(385, 200, 200, 30);
 		searchBtn.addActionListener(e->{
-			searchFrame.setBounds(getBounds());
-			searchFrame.show();
-			hide();
+			clickSearch();
 		});
 		panel.add(searchBtn);
 		
@@ -56,9 +52,7 @@ public class MainGUI extends JFrame{
 		tagBtn = new JButton("Tag Untagged Plugins");
 		tagBtn.setBounds(385, 240, 200, 30);
 		tagBtn.addActionListener(e-> {
-			tagFrame.setBounds(getBounds());
-			tagFrame.show();
-			hide();
+			clickTag();
 		});
 		panel.add(tagBtn);
 		
@@ -75,6 +69,24 @@ public class MainGUI extends JFrame{
 		tagFrame = new TagGUI(this);
 		show();
 		
+	}
+	
+	public void clickTag() {
+		tagFrame.setBounds(getBounds());
+		tagFrame.show();
+		hide();
+	}
+	
+	public void clickSearch() {
+		searchFrame.setBounds(getBounds());
+		searchFrame.show();
+		hide();
+	}
+	
+	public void clickBrowse() {
+		browseFrame.setBounds(getBounds());
+		browseFrame.show();
+		hide();
 	}
 	
 	

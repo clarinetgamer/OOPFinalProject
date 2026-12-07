@@ -102,17 +102,17 @@ public class EditPluginGUI extends JFrame {
 		submitButton.setBounds(410, 325, 150, 30);
 		panel.add(submitButton);
 		submitButton.addActionListener(e -> {
-	        parentFrame.show();
-	        parentFrame.setBounds(getBounds());
 			edit(plugin);
+			parentFrame.show();
+	        parentFrame.setBounds(getBounds());
+			dispose();
 			});
-		
+		parentFrame.hide();
 		show();
 	}
 	
 	private void edit(AudioPlugin plugin) {
 		PluginManager.editPlugin(nameText.getText().trim(), (String) tagBox.getSelectedItem(),commentText.getText().trim(), plugin);
-		dispose();
 	}
 	
 

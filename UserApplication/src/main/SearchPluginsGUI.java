@@ -70,7 +70,6 @@ public class SearchPluginsGUI extends JFrame {
 		compatibleBox.addItem("Ableton");
 		compatibleBox.addItem("Logic");
 		compatibleBox.addItem("ProTools");
-		compatibleBox.addActionListener(e -> displayPlugins());
 		compatibleBox.setBounds(790, 75, 170, 30);
 		panel.add(compatibleBox);
 
@@ -83,7 +82,6 @@ public class SearchPluginsGUI extends JFrame {
 		for (String s : PluginManager.tagOptions) {
 			tagBox.addItem(s);
 		}
-		tagBox.addActionListener(e -> displayPlugins());
 		tagBox.setBounds(790, 125, 170, 30);
 		panel.add(tagBox);
 		
@@ -94,6 +92,7 @@ public class SearchPluginsGUI extends JFrame {
 
         searchText = new JTextField();
         searchText.setBounds(790, 175, 170, 30);
+        searchFieldsUpdate();
         panel.add(searchText);
         searchText.setColumns(10);
         
@@ -114,27 +113,9 @@ public class SearchPluginsGUI extends JFrame {
 			}); 
 		panel.add(cancelBtn);
         
-        
-      
-        
-        tagBox.addActionListener(e -> displayPlugins());
-        compatibleBox.addActionListener(e -> displayPlugins());
-        // Re-filter for every typed letter
-        searchText.getDocument().addDocumentListener(new DocumentListener() {
-            public void insertUpdate(DocumentEvent e) { 
-            	displayPlugins(); 
-            }
-            public void removeUpdate(DocumentEvent e) { 
-            	displayPlugins(); 
-            }
-            public void changedUpdate(DocumentEvent e) { 
-            	displayPlugins(); 
-            }
-        });
-        
 
         //to initialize
-        displayPlugins();
+        displayPlugins(PluginManager.search(searchText.getText().trim().toLowerCase(), (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem()));
 
         setResizable(false);
 		setBounds(200, 200, 970, 480);
@@ -153,21 +134,31 @@ public class SearchPluginsGUI extends JFrame {
     }
 
     
-    private void displayPlugins() {
-        String query = searchText.getText().trim().toLowerCase();
-        String selectedTag = (String) tagBox.getSelectedItem();
-        String searchType = (String) compatibleBox.getSelectedItem();
-
+    private void displayPlugins(ArrayList<AudioPlugin> results) {
+   
         listModel.clear();
 
-        for (AudioPlugin p : searchPlugin(query, selectedTag, searchType)) {
+        for (AudioPlugin p : results) { 
             listModel.addElement(p);
         }
     }
-
-    private ArrayList<AudioPlugin> searchPlugin(String name, String tag, String searchType) {
-        return PluginManager.search(name, tag, searchType);
+    
+    private void searchFieldsUpdate() {         // Re-filter for every typed letter
+		tagBox.addActionListener(e -> displayPlugins(PluginManager.search(searchText.getText().trim().toLowerCase(), (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())));
+		compatibleBox.addActionListener(e -> displayPlugins(PluginManager.search(searchText.getText().trim().toLowerCase(), (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())));
+    	searchText.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) { 
+            	displayPlugins(PluginManager.search(searchText.getText().trim().toLowerCase(), (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())); 
+            }
+            public void removeUpdate(DocumentEvent e) { 
+            	displayPlugins(PluginManager.search(searchText.getText().trim().toLowerCase(), (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())); 
+            }
+            public void changedUpdate(DocumentEvent e) { 
+            	displayPlugins(PluginManager.search(searchText.getText().trim().toLowerCase(), (String) tagBox.getSelectedItem(), (String) compatibleBox.getSelectedItem())); 
+            }
+        });
     }
+
 
 }
 

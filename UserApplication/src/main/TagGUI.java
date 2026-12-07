@@ -67,8 +67,7 @@ public class TagGUI extends JFrame {
         editBtn = new JButton("Set Tag");
         editBtn.setBounds(790, 125, 170, 30);
         editBtn.addActionListener(e -> {
-        	tagPlugin();
-        	tagBox.setSelectedIndex(0);
+        	tagPlugin(pluginList.getSelectedValue());
         	});
         panel.add(editBtn);
         
@@ -83,26 +82,25 @@ public class TagGUI extends JFrame {
 		panel.add(cancelBtn);
        
         //to initialize
-        displayPlugins();
+        displayPlugins(PluginManager.getUntaggedPlugins());
     	hide();
 
     }
     
-    private void tagPlugin() {
-        AudioPlugin current = pluginList.getSelectedValue();
+    private void tagPlugin(AudioPlugin current) {
         if (current == null) {
             return;
         }
         current.setTag((String)tagBox.getSelectedItem());
-        displayPlugins();
+        tagBox.setSelectedIndex(0);
+        displayPlugins(PluginManager.getUntaggedPlugins());
     }
 
 
-    private void displayPlugins() {
+    private void displayPlugins(ArrayList<AudioPlugin> result) {
 
         //to prevent reloading everything on every typed letter
         listModel.clear();
-        ArrayList<AudioPlugin> result = PluginManager.getUntaggedPlugins();
         
         for (AudioPlugin p : result) {
         	listModel.addElement(p);
