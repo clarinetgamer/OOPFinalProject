@@ -1,0 +1,55 @@
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><help_text></help_text><element><id>UMLClass</id><coordinates><x>91</x><y>71</y><w>416</w><h>448</h></coordinates><panel_attributes>MainGUI
+--
+		- JPanel pane
+		- JScrollPane scrollPane
+		- JLabel visLbl
+		- JLabel fileLbl
+		- JLabel tagLbl
+		- JTextField visName
+		- JTextField fileName
+		- JComboBox tag
+		- JButton addBtn
+		- JButton editBtn
+		- JButton saveBtn
+		- JButton cancelBtn
+		- JButton cancelSBtn
+		- JButton enterSBtn
+		- JButton searchBtn
+		- JButton deleteBtn
+		- JButton exitBtn
+		- JList&lt;DatabasePlugin&gt; guiList
+		- DefaultListModel&lt;DatabasePlugin&gt; plugins 
+		- String currentTag
+		- DatabasePlugin editingPlugin
+		+ String[] tagOptions
+--
+	+  addPlugin(visibleName: String, fileName: String, tag: String) : void
+	+  addPluginToList(p: DatabasePlugin) : void
+	+  deletePlugin(index: int) : void
+	+  editPlugin(elementIndex: int) : void
+	+  cancelEdit() : void
+	+  saveEdits(visibleName: String, fileName: String, tag: String) : void
+	+  enterSearch(search: String) : void
+	+  cancelSearch() : void
+	+  showSearch() : void
+	+  hideForEdit() : void
+	+  unhideForEdit() : void
+	+  hideForSearch() : void
+	+  unhideForSearch() : void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>611</x><y>119</y><w>224</w><h>152</h></coordinates><panel_attributes>DatabasePlugin
+--
+- String visibleName
+- String fileName
+- String tag
+--
+	+  getVisibleName() : String
+	+ setVisibleName(String visibleName) : void
+	+  getFilename() : String
+	+  setFileName(String fileName) : void
+	+  getTag() : String
+	+  setTag(String tag) : void
+	+  toString() : String</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>499</x><y>191</y><w>128</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>30;10;10;10;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>515</x><y>191</y><w>112</w><h>24</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>120;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>563</x><y>375</y><w>320</w><h>80</h></coordinates><panel_attributes>FileManager
+--
+	- Gson gson
+--
+	+  loadPlugins(): DefaultListModel&lt;DatabasePlugin&gt;
+	+  exportPlugins(plugins: DefaultListModel&lt;DatabasePlugin&gt;): void</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>499</x><y>415</y><w>80</w><h>24</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>80;10;10;10</additional_attributes></element></diagram>
