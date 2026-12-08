@@ -9,8 +9,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
-import com.google.gson.Gson;
-
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -61,18 +59,19 @@ public class MainGUI extends JFrame {
 	private JList<DatabasePlugin> guiList;
 	private DefaultListModel<DatabasePlugin> plugins; 
 	
+	private FileManager fm;
+	
 	//Declare temp vars
 	private String currentTag = "Untagged";
 	private DatabasePlugin editingPlugin = null;
-	
-	//Needed for json conversion
-	private Gson gson = new Gson();
 	
 	//Same array from other program
 	public static String[] tagOptions = { "Untagged", "MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb",
 			"Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Amps/Pedals", "Utility", "Other" };
 
 	public MainGUI() {
+		
+		fm = new FileManager();
 
 		pane = new JPanel();
 		pane.setLayout(null);
@@ -196,7 +195,7 @@ public class MainGUI extends JFrame {
 		exitBtn = new JButton("Exit");
 		exitBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				exportPlugins();
+				fm.exportPlugins(plugins);
 				System.exit(ABORT);
 			}
 		});
@@ -212,40 +211,12 @@ public class MainGUI extends JFrame {
 		scrollPane.setBounds(50, 75, 720, 350);
 
 		pane.add(scrollPane);
+		
+		plugins = fm.loadPlugins();
+		guiList.setModel(plugins);
 
-		loadPlugins();
 		show();
 
-	}
-
-	
-	// IO Functions
-	public void loadPlugins() {
-		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
-			DatabasePlugin[] in = gson.fromJson(reader, DatabasePlugin[].class);
-			plugins = new DefaultListModel<DatabasePlugin>();
-			for (int i = 0; i < in.length; i ++) {
-				plugins.addElement(in[i]);
-			}
-		} catch (Exception e1) {
-			e1.printStackTrace();
-			File directory = new File(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject");
-			boolean directoryCreated = directory.mkdir();
-			plugins = new DefaultListModel<DatabasePlugin>();
-		}
-		guiList.setModel(plugins);
-	}
-	
-	public void exportPlugins() {
-		DatabasePlugin[] save = new DatabasePlugin[plugins.getSize()];
-		for(int i = 0; i < plugins.getSize(); i ++) {
-			save[i]=plugins.getElementAt(i);
-		}
-		try (FileWriter writer = new FileWriter(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){
-			gson.toJson(save, writer);
-		} catch (Exception e1) {
-			e1.printStackTrace();
-		}
 	}
 	
 	//Button Functions
