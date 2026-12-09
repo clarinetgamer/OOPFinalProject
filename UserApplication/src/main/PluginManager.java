@@ -5,7 +5,6 @@ import java.util.HashMap;
 
 public class PluginManager {
 	public static HashMap<String, AudioPlugin> plugins;
-	public static HashMap<String, DatabasePlugin> database;
 
 	public static String[] tagOptions = { "Untagged", "MIDI Instrument", "Sampler", "EQ", "Dynamics", "Reverb",
 			"Saturation", "Modulation", "Pitch Shift", "Noise Reduction", "Metering", "Imaging", "Amps/Pedals",

@@ -22,6 +22,10 @@ public class MainGUI extends JFrame{
 
 	public MainGUI() {
 		
+		FileIO.importStored();
+		FileIO.readFromDatabaseJSON();
+		FileIO.checkDirectories();
+		
 		panel = new JPanel();
 		panel.setLayout(null);
 		setResizable(false);
