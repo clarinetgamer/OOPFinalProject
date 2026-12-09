@@ -1,4 +1,4 @@
-<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>728</x><y>736</y><w>248</w><h>216</h></coordinates><panel_attributes>AudioPlugin
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>912</x><y>936</y><w>248</w><h>216</h></coordinates><panel_attributes>AudioPlugin
 --
 + vst: Boolean
 + au: Boolean
@@ -17,7 +17,7 @@
 + getComments(): String
 + getTag(): String
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>696</x><y>544</y><w>424</w><h>128</h></coordinates><panel_attributes>PluginManager
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>720</x><y>688</y><w>424</w><h>128</h></coordinates><panel_attributes>PluginManager
 --
 + plugins: HashMap&lt;AudioPlugin&gt;
 + database: HashMap&lt;DatabasePlugin&gt;
@@ -29,7 +29,7 @@
 + filter(p: AudioPlugin, tag: String, searchType:String): boolean
 + editPlugin(visibleName: String, tag: String, comments: string plugin: AudioPlugin): void
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>632</x><y>1040</y><w>168</w><h>104</h></coordinates><panel_attributes>DatabasePlugin
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>680</x><y>1040</y><w>168</w><h>104</h></coordinates><panel_attributes>DatabasePlugin
 --
 - fileName: String
 - visibleName: String
@@ -96,8 +96,8 @@
 - displayPlugins(): void
 - searchFieldUpdate(): void
 - editPlugin(): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>832</x><y>664</y><w>80</w><h>88</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-aggregation</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>504</y><w>200</w><h>232</h></coordinates><panel_attributes>editPluginGUI
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>928</x><y>808</y><w>120</w><h>144</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+aggregation</panel_attributes><additional_attributes>10;10;120;160</additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>504</y><w>200</w><h>232</h></coordinates><panel_attributes>editPluginGUI
 --
 - fileNameLbl: JLabel
 - fileNameDisplayLbl: JLabel 
@@ -153,6 +153,6 @@ assocation</panel_attributes><additional_attributes>270;10;10;100</additional_at
 + getVisibleName(String pluginPath, int fileType): String
 + readPlist(plistFile: File, key: String): String
 + readFromDatabaseJSON(): void
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>952</y><w>280</w><h>104</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-aggregation</panel_attributes><additional_attributes>10;10;330;110</additional_attributes></element><element><id>Relation</id><coordinates><x>704</x><y>944</y><w>160</w><h>112</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
-aggregation</panel_attributes><additional_attributes>180;10;10;120</additional_attributes></element></diagram>
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>448</x><y>952</y><w>328</w><h>104</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+aggregation</panel_attributes><additional_attributes>10;10;390;110</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>808</y><w>192</w><h>248</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+aggregation</panel_attributes><additional_attributes>220;10;10;290</additional_attributes></element></diagram>
