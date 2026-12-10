@@ -22,9 +22,9 @@ public class MainGUI extends JFrame{
 
 	public MainGUI() {
 		
-		FileIO.importStored();
-		FileIO.readFromDatabaseJSON();
-		FileIO.checkDirectories();
+		FileHandler.importStored();
+		DatabaseHandler.readFromDatabaseJSON();
+		FileHandler.checkDirectories();
 		
 		panel = new JPanel();
 		panel.setLayout(null);

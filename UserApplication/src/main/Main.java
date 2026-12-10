@@ -11,7 +11,7 @@ public class Main {
 		Runtime.getRuntime().addShutdownHook(new Thread(() ->
 	    	{
 				try {
-					FileIO.exportStored();
+					FileHandler.exportStored();
 				} catch (FileNotFoundException e) {
 					e.printStackTrace();
 				} catch (IOException e) {

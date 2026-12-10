@@ -9,9 +9,7 @@ import javax.swing.DefaultListModel;
 import com.google.gson.Gson;
 
 
-public class FileIO {
-	public static HashMap<String, DatabasePlugin> database = new HashMap<String, DatabasePlugin>();	
-
+public class FileHandler {
 	
 	public static void importStored() {
 		try {
@@ -67,6 +65,7 @@ public class FileIO {
 	}
 	
 	public static void checkOrAddPlugin(String filename, String filePath, int folderType, HashMap<String, AudioPlugin> plugins) {
+		HashMap<String, DatabasePlugin> database = DatabaseHandler.getDatabase();
 		if (plugins.containsKey(filename)) { // if plugin has been added from another folder just check one of the bools
 			AudioPlugin existing = plugins.get(filename);
 			if (folderType == 0) {
@@ -184,6 +183,7 @@ public class FileIO {
 	    }
 	}
 	
+	/*
 	public static void readFromDatabaseJSON() {
 		Gson gson = new Gson();
 		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
@@ -196,4 +196,5 @@ public class FileIO {
 			database = null;
 		}
 	}
+	*/
 }
