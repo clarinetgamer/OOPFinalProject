@@ -182,19 +182,4 @@ public class FileHandler {
 	        return null;
 	    }
 	}
-	
-	/*
-	public static void readFromDatabaseJSON() {
-		Gson gson = new Gson();
-		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
-			DatabasePlugin[] in = gson.fromJson(reader, DatabasePlugin[].class);
-			database = new HashMap<String, DatabasePlugin>();
-			for (int i = 0; i < in.length; i ++) {
-				database.put(in[i].getFilename(), in[i]);
-			}
-		} catch (Exception e1) {
-			database = null;
-		}
-	}
-	*/
 }
