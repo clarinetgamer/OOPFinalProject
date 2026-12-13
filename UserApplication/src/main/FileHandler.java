@@ -10,27 +10,34 @@ import com.google.gson.Gson;
 
 
 public class FileHandler {
+	private PluginManager PluginManager;
+	private DatabaseHandler DatabaseHandler;
 	
-	public static void importStored() {
+	public FileHandler(PluginManager PluginManager, DatabaseHandler DatabaseHandler) {
+		this.PluginManager = PluginManager;
+		this.DatabaseHandler = DatabaseHandler;
+	}
+	
+	public void importStored() {
 		try {
 			FileInputStream FIS = new FileInputStream("src/main/storage.bin");
 			ObjectInputStream IS = new ObjectInputStream(FIS);
-			PluginManager.plugins = (HashMap<String, AudioPlugin>) IS.readObject();
+			PluginManager.setPlugins((HashMap<String, AudioPlugin>) IS.readObject());
 			IS.close();
 		} catch (Exception e) {
-			PluginManager.plugins = new HashMap<String, AudioPlugin>();
+			PluginManager.setPlugins(new HashMap<String, AudioPlugin>());
 		}
 	}
 	
-	public static void exportStored() throws IOException, FileNotFoundException {
+	public void exportStored() throws IOException, FileNotFoundException {
 		FileOutputStream FS = new FileOutputStream("src/main/storage.bin");
 		ObjectOutputStream OS = new ObjectOutputStream(FS);
-		OS.writeObject(PluginManager.plugins);
+		OS.writeObject(PluginManager.getPlugins());
 		OS.close();
 	}
 
 	// folder type 0 is vst or vst3 type 1 is au or component type type 2 is aax
-	public static void extractPluginsFromFolder(String folder, int folderType) {
+	public void extractPluginsFromFolder(String folder, int folderType) {
 		File path = new File(folder);
 		if (path.exists()) {
 			File[] files = path.listFiles();
@@ -40,7 +47,7 @@ public class FileHandler {
 						if (files[i].getName().contains(".")) {
 							String filename = formatFilename(files[i].getName());
 							//checkOrAddPlugin(filename, files[i].getName(), folderType, PluginManager.plugins);
-							checkOrAddPlugin(filename, folder + "/" + files[i].getName(), folderType, PluginManager.plugins);
+							checkOrAddPlugin(filename, folder + "/" + files[i].getName(), folderType, PluginManager.getPlugins());
 						} else { //recursion for nested folder edge case
 							extractPluginsFromFolder(folder + "/" + files[i].getName(), folderType);
 						}
@@ -50,7 +57,7 @@ public class FileHandler {
 		}
 	}
 	
-	public static String formatFilename(String fullFilename) {
+	public String formatFilename(String fullFilename) {
 		int indexOfDot = fullFilename.indexOf('.');
 		String filename = fullFilename.substring(0, indexOfDot);
 		int indexOfHook;
@@ -64,7 +71,7 @@ public class FileHandler {
 		return filename;
 	}
 	
-	public static void checkOrAddPlugin(String filename, String filePath, int folderType, HashMap<String, AudioPlugin> plugins) {
+	public void checkOrAddPlugin(String filename, String filePath, int folderType, HashMap<String, AudioPlugin> plugins) {
 		HashMap<String, DatabasePlugin> database = DatabaseHandler.getDatabase();
 		if (plugins.containsKey(filename)) { // if plugin has been added from another folder just check one of the bools
 			AudioPlugin existing = plugins.get(filename);
@@ -112,7 +119,7 @@ public class FileHandler {
 		}
 	}
 	
-	public static void checkDirectories() {
+	public void checkDirectories() {
 		extractPluginsFromFolder("/Library/Audio/Plug-Ins/VST", 0);
 		extractPluginsFromFolder("/Library/Audio/Plug-Ins/VST3", 0);
 		extractPluginsFromFolder("/Library/Audio/Plug-Ins/Components", 1);
@@ -123,7 +130,7 @@ public class FileHandler {
 	
 	
 	
-	public static String getVisibleName(String pluginPath, int fileType) {
+	public String getVisibleName(String pluginPath, int fileType) {
 		
 		File plistFile = new File(pluginPath + "/Contents/Info.plist");
 		if (!plistFile.exists()) {
@@ -149,7 +156,7 @@ public class FileHandler {
 	}
 
 	// parses the plist and returns the value
-	private static String readPlist(File plistFile, String key) throws IOException {
+	private String readPlist(File plistFile, String key) throws IOException {
 		ProcessBuilder builder = new ProcessBuilder(
 	            "/usr/bin/plutil",
 	            "-extract", key, // we pass it either CFBundleName or CFBundleDisplayName from getVisibleName

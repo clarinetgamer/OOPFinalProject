@@ -24,8 +24,13 @@ public class TagGUI extends JFrame {
     private JButton editBtn;
     private JButton cancelBtn;
     
+    private PluginManager PluginManager;
+	private JFrame parentFrame;
+    
 
-    public TagGUI(JFrame parentFrame) {
+    public TagGUI(JFrame parentFrame, PluginManager PluginManager) {
+		this.PluginManager = PluginManager;
+		this.parentFrame = parentFrame;
     	
 		panel = new JPanel();
 		panel.setLayout(null);
@@ -60,7 +65,7 @@ public class TagGUI extends JFrame {
         modTagLbl.setBounds(790, 50, 170, 30);
         panel.add(modTagLbl);
         
-        tagBox = new JComboBox(PluginManager.tagOptions);
+        tagBox = new JComboBox(PluginManager.getTagOptions());
         tagBox.setBounds(790, 75, 170, 30);
 		panel.add(tagBox);
         

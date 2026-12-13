@@ -26,9 +26,16 @@ public class EditPluginGUI extends JFrame {
 
 	private JButton submitButton; 
 	
+	private PluginManager PluginManager;
 	
+	private JFrame parentFrame;
+
+	private AudioPlugin plugin;
 	
-	public EditPluginGUI(JFrame parentFrame, AudioPlugin plugin) {
+	public EditPluginGUI(JFrame parentFrame, AudioPlugin plugin, PluginManager PluginManager) {
+		this.PluginManager = PluginManager;
+		this.parentFrame = parentFrame;
+		this.plugin = plugin;
 		
 		panel = new JPanel();
 		panel.setLayout(null);
@@ -60,7 +67,7 @@ public class EditPluginGUI extends JFrame {
 		tagLbl.setBounds(550, 150, 150, 30);
 		panel.add(tagLbl);
 		
-		tagBox = new JComboBox(PluginManager.tagOptions);
+		tagBox = new JComboBox(PluginManager.getTagOptions());
 		tagBox.setSelectedItem(plugin.getTag());
 		tagBox.setBounds(700, 150, 200, 30);
 		panel.add(tagBox);

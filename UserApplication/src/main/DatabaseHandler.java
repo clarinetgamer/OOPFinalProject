@@ -6,13 +6,15 @@ import java.util.HashMap;
 import com.google.gson.Gson;
 
 public class DatabaseHandler {
-	public static HashMap<String, DatabasePlugin> database = new HashMap<String, DatabasePlugin>();	
+	public DatabaseHandler() {}
 	
-	public static HashMap<String, DatabasePlugin> getDatabase() {
+	private HashMap<String, DatabasePlugin> database = new HashMap<String, DatabasePlugin>();	
+	
+	public HashMap<String, DatabasePlugin> getDatabase() {
         return database;
     }
 	
-	public static void readFromDatabaseJSON() {
+	public void readFromDatabaseJSON() {
 		Gson gson = new Gson();
 		try (FileReader reader = new FileReader(System.getProperty("user.home")+"/Library/Application Support/OOPNYUProject/data.json")){ 
 			DatabasePlugin[] in = gson.fromJson(reader, DatabasePlugin[].class);
@@ -27,6 +29,7 @@ public class DatabaseHandler {
 			database = null;
 		}
 	}
+	
 	
 	
 	// database handler passes an array list to the file handler, which uses readfrom database

@@ -18,9 +18,15 @@ public class MainGUI extends JFrame{
 	private JFrame searchFrame;
 	private JFrame tagFrame;
 
+	private FileHandler FileHandler;
+	private DatabaseHandler DatabaseHandler;
 	
+	private PluginManager PluginManager;
 
-	public MainGUI() {
+	public MainGUI(PluginManager PluginManager, FileHandler FileHandler, DatabaseHandler DatabaseHandler) {
+		this.FileHandler = FileHandler;
+		this.DatabaseHandler = DatabaseHandler;
+		this.PluginManager = PluginManager;
 		
 		FileHandler.importStored();
 		DatabaseHandler.readFromDatabaseJSON();
@@ -68,9 +74,9 @@ public class MainGUI extends JFrame{
 		});
 		panel.add(quitBtn);
 		 
-		browseFrame = new BrowsePluginsGUI(this);
-		searchFrame = new SearchPluginsGUI(this);
-		tagFrame = new TagGUI(this);
+		browseFrame = new BrowsePluginsGUI(this, PluginManager);
+		searchFrame = new SearchPluginsGUI(this, PluginManager);
+		tagFrame = new TagGUI(this, PluginManager);
 		show();
 		
 	}

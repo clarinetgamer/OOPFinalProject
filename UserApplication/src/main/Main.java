@@ -6,6 +6,9 @@ import javax.swing.*;
 
 public class Main {
 	public static void main(String[] args) throws IOException, FileNotFoundException {
+		PluginManager PluginManager = new PluginManager();
+		DatabaseHandler DatabaseHandler = new DatabaseHandler();
+		FileHandler FileHandler = new FileHandler(PluginManager, DatabaseHandler);
 		
 		// when close, export 
 		Runtime.getRuntime().addShutdownHook(new Thread(() ->
@@ -21,7 +24,7 @@ public class Main {
 		));
 
 		
-		SwingUtilities.invokeLater(() -> new MainGUI());
+		SwingUtilities.invokeLater(() -> new MainGUI(PluginManager, FileHandler, DatabaseHandler));
 		
 
 		

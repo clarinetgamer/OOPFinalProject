@@ -25,8 +25,13 @@ public class BrowsePluginsGUI extends JFrame {
 	
 	private JButton editBtn;
 	private JButton cancelBtn;
+	
+	private PluginManager PluginManager;
+	private JFrame parentFrame;
 
-	public BrowsePluginsGUI(JFrame parentFrame) {
+	public BrowsePluginsGUI(JFrame parentFrame, PluginManager PluginManager) {
+		this.PluginManager = PluginManager;
+		this.parentFrame = parentFrame;
 		
 		panel = new JPanel();
 		panel.setLayout(null);
@@ -75,7 +80,7 @@ public class BrowsePluginsGUI extends JFrame {
 
 		tagBox = new JComboBox();
 		tagBox.addItem("Show All");
-		for (String s : PluginManager.tagOptions) {
+		for (String s : PluginManager.getTagOptions()) {
 			tagBox.addItem(s);
 		}
 		tagBox.setBounds(790, 125, 170, 30);
@@ -107,7 +112,7 @@ public class BrowsePluginsGUI extends JFrame {
 		if (current == null) {
 			return;
 		}
-		new EditPluginGUI(this, current);
+		new EditPluginGUI(this, current, PluginManager);
 	}
 
 	private void displayPlugins(ArrayList<AudioPlugin> results) {
