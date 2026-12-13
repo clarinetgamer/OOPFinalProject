@@ -76,11 +76,11 @@ public class FileHandler {
 		if (plugins.containsKey(filename)) { // if plugin has been added from another folder just check one of the bools
 			AudioPlugin existing = plugins.get(filename);
 			if (folderType == 0) {
-				existing.vst = true;
+				existing.setVst(true);
 			} else if (folderType == 1) {
-				existing.au = true;
+				existing.setAu(true);
 			} else if (folderType == 2) {
-				existing.aax = true;
+				existing.setAax(true);
 			}
 			
 			if(database != null) {
@@ -109,11 +109,11 @@ public class FileHandler {
 				}
 			}
 			if (folderType == 0) {
-				temp.vst = true;
+				temp.setVst(true);
 			} else if (folderType == 1) {
-				temp.au = true;
+				temp.setAu(true);
 			} else if (folderType == 2) {
-				temp.aax = true;
+				temp.setAax(true);
 			}
 			plugins.put(filename, temp);
 		}

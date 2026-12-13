@@ -56,16 +56,16 @@ public class PluginManager {
 		}
 
 		if (searchType.equals("Ableton")) {
-			if (!p.au && !p.vst) {
+			if (!p.isAu() && !p.isVst()) {
 				compBool = true;
 			}
 		} else if (searchType.equals("Logic")) {
-			if (!p.au) {
+			if (!p.isAu()) {
 				compBool = true;
 			}
 
 		} else if (searchType.equals("ProTools")) {
-			if (!p.aax) {
+			if (!p.isAax()) {
 				compBool = true;
 			}
 		}

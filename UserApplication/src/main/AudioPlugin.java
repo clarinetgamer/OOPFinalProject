@@ -5,9 +5,9 @@ import java.io.Serializable;
 public class AudioPlugin implements Serializable {
 	private String visibleName;
 	private String fileName;
-	public boolean vst; 
-	public boolean au; 
-	public boolean aax; 
+	private boolean vst; 
+	private boolean au; 
+	private boolean aax; 
 	private String tag; // Come up with tag list options to pull from ***
 	private String comments; 
 	
@@ -20,6 +20,31 @@ public class AudioPlugin implements Serializable {
 		this.tag = "Untagged";
 		this.comments = "";
 	}
+	
+	public boolean isVst() {
+		return vst;
+	}
+
+	public void setVst(boolean vst) {
+		this.vst = vst;
+	}
+
+	public boolean isAu() {
+		return au;
+	}
+
+	public void setAu(boolean au) {
+		this.au = au;
+	}
+
+	public boolean isAax() {
+		return aax;
+	}
+
+	public void setAax(boolean aax) {
+		this.aax = aax;
+	}
+
 	public String getVisibleName() {
 		return visibleName;
 	}
