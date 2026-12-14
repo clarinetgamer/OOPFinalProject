@@ -27,15 +27,12 @@ public class EditPluginGUI extends JFrame {
 	private JButton submitButton; 
 	
 	private PluginManager PluginManager;
-	
 	private JFrame parentFrame;
-
 	private AudioPlugin plugin;
 	
 	public EditPluginGUI(JFrame parentFrame, AudioPlugin plugin, PluginManager PluginManager) {
 		this.PluginManager = PluginManager;
 		this.parentFrame = parentFrame;
-		this.plugin = plugin;
 		
 		panel = new JPanel();
 		panel.setLayout(null);

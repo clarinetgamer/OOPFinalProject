@@ -221,6 +221,9 @@ public class MainGUI extends JFrame {
 	
 	//Button Functions
 	public void addPlugin(String visibleName, String fileName, String tag) {
+		if (tag == null) {
+			tag = "Untagged";
+		}
 		if (!this.visName.getText().equals("") && !this.fileName.getText().equals("")) {
 			boolean dupe = false;
 			for (int i = 0; i < plugins.getSize(); i++) {
@@ -249,8 +252,11 @@ public class MainGUI extends JFrame {
 	}
 
 	public void deletePlugin(int index) {
-		plugins.removeElementAt(index);
-	}
+		plugins.removeElement(guiList.getModel().getElementAt(index));
+		if (guiList.getModel() != plugins) {
+		((DefaultListModel<DatabasePlugin>) guiList.getModel()).removeElementAt(index);
+		}
+		}
 
 	public void editPlugin(int elementIndex) {
 		editingPlugin = guiList.getModel().getElementAt(elementIndex);
